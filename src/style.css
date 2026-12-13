@@ -123,3 +123,29 @@ code {
   background: rgba(163, 230, 53, 0.3);
   color: #fff;
 }
+/* Respect reduced motion: stop decorative animation */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+/* Keyboard-visible focus */
+:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* Anchor offset under fixed header */
+section[id] {
+  scroll-margin-top: 5rem;
+}
