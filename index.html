@@ -1,318 +1,272 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ponytail · 那个懒惰的高级工程师</title>
-  <meta name="description" content="Ponytail —— 让 AI agent 在动手之前先停在最小可用之处。代码量减少约 54%，成本降低约 20%，速度提升约 27%，100% 安全。" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/assets/logo.png" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://github.com/DietrichGebert/ponytail/blob/main/README.md"
+    />
+    <title>Ponytail · 那个懒惰的高级工程师</title>
+    <meta
+      name="description"
+      content="Ponytail 5 —— 让 AI agent 在动手之前先停在最小可用之处。代码 −53% · 时间 −41% · 成本 −26% · token −45%，98% 的高风险逻辑带着测试交付。"
+    />
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'Menlo', 'monospace'],
-            serif: ['Noto Serif SC', 'serif'],
-          },
-          colors: {
-            ink: {
-              950: '#08090b',
-              900: '#0d0f12',
-              850: '#12151a',
-              800: '#181c22',
-              700: '#252a32',
-              600: '#3a4049',
-              500: '#5b626d',
-              400: '#8a9099',
-              300: '#b4b9c0',
-              200: '#d6d9de',
-              100: '#ecedef',
-            },
-            accent: {
-              DEFAULT: '#a3e635',
-              soft: '#bef264',
-              deep: '#65a30d',
-            },
-            warm: {
-              DEFAULT: '#fbbf24',
-              soft: '#fcd34d',
-            },
-          },
-          animation: {
-            'fade-up': 'fadeUp 0.7s ease-out forwards',
-            'fade-in': 'fadeIn 0.9s ease-out forwards',
-            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'float': 'float 6s ease-in-out infinite',
-          },
-          keyframes: {
-            fadeUp: {
-              '0%': { opacity: '0', transform: 'translateY(20px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            },
-            fadeIn: {
-              '0%': { opacity: '0' },
-              '100%': { opacity: '1' },
-            },
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
-            },
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    html { scroll-behavior: smooth; }
-    body {
-      background: #08090b;
-      color: #ecedef;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-      -webkit-font-smoothing: antialiased;
-    }
-    .grid-bg {
-      background-image:
-        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 56px 56px;
-    }
-    .gradient-radial {
-      background: radial-gradient(ellipse at top, rgba(163, 230, 53, 0.10), transparent 50%),
-                  radial-gradient(ellipse at bottom, rgba(251, 191, 36, 0.05), transparent 50%);
-    }
-    .text-balance { text-wrap: balance; }
-    code { font-family: 'JetBrains Mono', monospace; }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: #0d0f12; }
-    ::-webkit-scrollbar-thumb { background: #252a32; border-radius: 5px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3a4049; }
-
-    /* Stagger animation utility */
-    .stagger > * { opacity: 0; }
-    .stagger > *:nth-child(1) { animation: fadeUp 0.6s 0.05s ease-out forwards; }
-    .stagger > *:nth-child(2) { animation: fadeUp 0.6s 0.15s ease-out forwards; }
-    .stagger > *:nth-child(3) { animation: fadeUp 0.6s 0.25s ease-out forwards; }
-    .stagger > *:nth-child(4) { animation: fadeUp 0.6s 0.35s ease-out forwards; }
-    .stagger > *:nth-child(5) { animation: fadeUp 0.6s 0.45s ease-out forwards; }
-    .stagger > *:nth-child(6) { animation: fadeUp 0.6s 0.55s ease-out forwards; }
-
-    /* Markdown-like prose */
-    .prose-cn p { margin-bottom: 1em; line-height: 1.85; }
-    .prose-cn strong { color: #fcd34d; font-weight: 600; }
-
-    /* Tab system */
-    .tab-btn[data-active="true"] {
-      background: rgba(163, 230, 53, 0.1);
-      color: #a3e635;
-      border-color: rgba(163, 230, 53, 0.3);
-    }
-
-    /* Marquee for badges */
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track { animation: marquee 30s linear infinite; }
-
-    /* Step connector */
-    .step-arrow::after {
-      content: '';
-      position: absolute;
-      right: -12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 0; height: 0;
-      border-left: 8px solid #a3e635;
-      border-top: 6px solid transparent;
-      border-bottom: 6px solid transparent;
-      opacity: 0.6;
-    }
-
-    /* Selection */
-    ::selection { background: rgba(163, 230, 53, 0.3); color: #fff; }
-  </style>
-</head>
-
-<body class="antialiased">
-
-  <!-- ============ TOP NAV ============ -->
-  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-ink-950/70 border-b border-ink-800/60">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <span class="text-2xl">🎀</span>
-        <span class="font-mono font-semibold text-lg tracking-tight">ponytail</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-8 text-sm text-ink-300">
-        <a href="#about" class="hover:text-white transition">关于</a>
-        <a href="#data" class="hover:text-white transition">数据</a>
-        <a href="#how" class="hover:text-white transition">原理</a>
-        <a href="#install" class="hover:text-white transition">安装</a>
-        <a href="#commands" class="hover:text-white transition">命令</a>
-        <a href="#faq" class="hover:text-white transition">FAQ</a>
-      </nav>
-      <div class="flex items-center gap-3">
-        <a href="https://github.com/DietrichGebert/ponytail" target="_blank"
-           class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-ink-800 hover:bg-ink-700 border border-ink-700 hover:border-ink-600 text-sm transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.17a11 11 0 0 1 5.78 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.59.23 2.77.11 3.06.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.36-5.25 5.65.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          <span>GitHub</span>
+  <body class="antialiased">
+    <!-- ============ TOP NAV ============ -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-ink-950/70 border-b border-ink-800/60"
+    >
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="text-2xl">🎀</span>
+          <span class="font-mono font-semibold text-lg tracking-tight">ponytail</span>
         </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ============ HERO ============ -->
-  <section id="top" class="relative pt-32 pb-24 overflow-hidden grid-bg">
-    <div class="absolute inset-0 gradient-radial pointer-events-none"></div>
-
-    <!-- Decorative glow -->
-    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="relative max-w-6xl mx-auto px-6 text-center">
-      <div class="animate-fade-up">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ink-700 bg-ink-850/60 text-xs text-ink-300 mb-8">
-          <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-          <span>适用于 14 种 agent · MIT 许可</span>
+        <nav class="hidden md:flex items-center gap-8 text-sm text-ink-300">
+          <a href="#about" class="hover:text-white transition">关于</a>
+          <a href="#data" class="hover:text-white transition">数据</a>
+          <a href="#how" class="hover:text-white transition">原理</a>
+          <a href="#install" class="hover:text-white transition">安装</a>
+          <a href="#commands" class="hover:text-white transition">命令</a>
+          <a href="#faq" class="hover:text-white transition">FAQ</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a
+            href="https://github.com/DietrichGebert/ponytail"
+            target="_blank"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-ink-800 hover:bg-ink-700 border border-ink-700 hover:border-ink-600 text-sm transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.17a11 11 0 0 1 5.78 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.59.23 2.77.11 3.06.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.36-5.25 5.65.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
         </div>
       </div>
+    </header>
 
-      <!-- Logo -->
-      <div class="flex justify-center mb-8 animate-fade-up" style="animation-delay:0.1s">
-        <img src="https://github.com/DietrichGebert/ponytail/raw/main/assets/logo.png" alt="Ponytail" class="w-44 md:w-52 h-auto opacity-95 animate-float" />
-      </div>
+    <!-- ============ HERO ============ -->
+    <section id="top" class="relative pt-32 pb-24 overflow-hidden grid-bg">
+      <div class="absolute inset-0 gradient-radial pointer-events-none"></div>
 
-      <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-balance mb-6 animate-fade-up" style="animation-delay:0.2s">
-        Pony<span class="text-accent">tail</span>
-      </h1>
+      <!-- Decorative glow -->
+      <div
+        class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl pointer-events-none"
+      ></div>
 
-      <p class="font-serif text-xl md:text-2xl text-ink-200 mb-4 italic animate-fade-up" style="animation-delay:0.3s">
-        他什么都不说。他只写一行。它能跑。
-      </p>
-
-      <p class="text-ink-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up" style="animation-delay:0.4s">
-        一个常驻在 AI agent 里的精简 skill，让它在动手写代码之前先停在最小可用之处。信任边界的校验、错误处理、安全与无障碍 —— 永远不砍。
-      </p>
-
-      <!-- Badges -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-12 animate-fade-up" style="animation-delay:0.5s">
-        <span class="px-3 py-1 rounded-md bg-ink-850 border border-ink-700 text-xs font-mono text-ink-200">⭐ 7.4k stars</span>
-        <span class="px-3 py-1 rounded-md bg-ink-850 border border-ink-700 text-xs font-mono text-ink-200">v2.6.0</span>
-        <span class="px-3 py-1 rounded-md bg-ink-850 border border-ink-700 text-xs font-mono text-ink-200">14 agents</span>
-        <span class="px-3 py-1 rounded-md bg-ink-850 border border-ink-700 text-xs font-mono text-ink-200">MIT</span>
-      </div>
-
-      <!-- Key Metrics -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto mb-10 animate-fade-up" style="animation-delay:0.55s">
-        <div class="p-5 rounded-xl border border-ink-800 bg-ink-900/60 backdrop-blur">
-          <div class="text-3xl md:text-4xl font-bold text-accent mb-1">−54%</div>
-          <div class="text-xs text-ink-400 uppercase tracking-wider">代码量</div>
-        </div>
-        <div class="p-5 rounded-xl border border-ink-800 bg-ink-900/60 backdrop-blur">
-          <div class="text-3xl md:text-4xl font-bold text-warm mb-1">−20%</div>
-          <div class="text-xs text-ink-400 uppercase tracking-wider">成本</div>
-        </div>
-        <div class="p-5 rounded-xl border border-ink-800 bg-ink-900/60 backdrop-blur">
-          <div class="text-3xl md:text-4xl font-bold text-accent mb-1">−27%</div>
-          <div class="text-xs text-ink-400 uppercase tracking-wider">耗时</div>
-        </div>
-        <div class="p-5 rounded-xl border border-ink-800 bg-ink-900/60 backdrop-blur">
-          <div class="text-3xl md:text-4xl font-bold text-warm mb-1">100%</div>
-          <div class="text-xs text-ink-400 uppercase tracking-wider">安全性</div>
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <div class="flex flex-wrap items-center justify-center gap-3 animate-fade-up" style="animation-delay:0.65s">
-        <a href="#install"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-ink-950 font-semibold hover:bg-accent-soft transition shadow-lg shadow-accent/20">
-          <span>立即安装</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="https://github.com/DietrichGebert/ponytail" target="_blank"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-ink-700 hover:border-ink-600 hover:bg-ink-850 transition">
-          <span>查看仓库</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Marquee strip -->
-    <div class="relative mt-24 overflow-hidden border-y border-ink-800/60 bg-ink-900/40">
-      <div class="flex marquee-track whitespace-nowrap py-3">
-        <div class="flex items-center gap-12 px-6 text-sm text-ink-400 font-mono">
-          <span>404 行 → 23 行</span><span class="text-ink-700">·</span>
-          <span>287 行 → 23 行</span><span class="text-ink-700">·</span>
-          <span>Haiku 4.5</span><span class="text-ink-700">·</span>
-          <span>Sonnet</span><span class="text-ink-700">·</span>
-          <span>Opus</span><span class="text-ink-700">·</span>
-          <span>n=4</span><span class="text-ink-700">·</span>
-          <span>tiangolo/full-stack-fastapi-template</span><span class="text-ink-700">·</span>
-        </div>
-        <div class="flex items-center gap-12 px-6 text-sm text-ink-400 font-mono">
-          <span>404 行 → 23 行</span><span class="text-ink-700">·</span>
-          <span>287 行 → 23 行</span><span class="text-ink-700">·</span>
-          <span>Haiku 4.5</span><span class="text-ink-700">·</span>
-          <span>Sonnet</span><span class="text-ink-700">·</span>
-          <span>Opus</span><span class="text-ink-700">·</span>
-          <span>n=4</span><span class="text-ink-700">·</span>
-          <span>tiangolo/full-stack-fastapi-template</span><span class="text-ink-700">·</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section id="about" class="py-24 border-t border-ink-800/60">
-    <div class="max-w-4xl mx-auto px-6">
-      <div class="grid md:grid-cols-[1fr_2fr] gap-10 items-start">
-        <div class="text-sm font-mono text-accent uppercase tracking-widest">// 你认识他</div>
-        <div class="prose-cn text-lg text-ink-200">
-          <p>
-            长马尾，椭圆眼镜。在公司待的时间比版本控制系统还久。
-            你给他看五十行代码；他看一眼，什么都不说，删到只剩一行。
-          </p>
-          <p>
-            Ponytail 把他请进了你的 AI agent。<strong>代码量减少约 54%</strong>，最高处可达 94%——这正是真正存在过度构建陷阱的地方（日期选择器、拾色器）。在代码本身已经极简的任务上则几乎为零。
-          </p>
-          <p class="text-ink-400 text-base">
-            规则从来不是"越少 token 越好"。规则是：只写任务真正需要的代码，绝不砍掉校验、错误处理、安全性和无障碍。让代码变小的原因是"够用"，而不是"打高尔夫球"。
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ BEFORE / AFTER ============ -->
-  <section class="py-24 border-t border-ink-800/60 bg-ink-900/30">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-12">
-        <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">// 用前 / 用后</div>
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">一个日期选择器的故事</h2>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-5">
-        <!-- BEFORE -->
-        <div class="group rounded-2xl border border-ink-800 bg-ink-900/80 overflow-hidden">
-          <div class="flex items-center justify-between px-5 py-3 border-b border-ink-800 bg-ink-850">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/60"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-warm/60"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-accent/60"></span>
-              <span class="ml-3 text-xs font-mono text-ink-400">无 ponytail · DatePicker.tsx</span>
-            </div>
-            <span class="px-2 py-0.5 rounded text-xs font-mono bg-rose-500/10 text-rose-300 border border-rose-500/20">404 行</span>
+      <div class="relative max-w-6xl mx-auto px-6 text-center">
+        <div class="animate-fade-up">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-ink-700 bg-ink-850/60 text-xs text-ink-300 mb-8"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+            <span>适用于 20 种 agent · MIT 许可 · v5.4.0</span>
           </div>
-          <pre class="p-5 text-sm text-ink-300 font-mono overflow-x-auto leading-relaxed"><code><span class="text-ink-500">// "我先装个 flatpickr 吧"</span>
+        </div>
+
+        <!-- Logo -->
+        <div class="flex justify-center mb-8 animate-fade-up" style="animation-delay: 0.1s">
+          <img
+            src="/assets/logo.png"
+            alt="Ponytail"
+            class="w-44 md:w-52 h-auto opacity-95 animate-float"
+          />
+        </div>
+
+        <h1
+          class="text-5xl md:text-7xl font-bold tracking-tight text-balance mb-6 animate-fade-up"
+          style="animation-delay: 0.2s"
+        >
+          Pony<span class="text-accent">tail</span>
+        </h1>
+
+        <p
+          class="font-serif text-xl md:text-2xl text-ink-200 mb-4 italic animate-fade-up"
+          style="animation-delay: 0.3s"
+        >
+          他什么都不说。他只写一行。它能跑。
+        </p>
+
+        <p
+          class="text-ink-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up"
+          style="animation-delay: 0.4s"
+        >
+          Ponytail 5：从头重建。代码 −53% · 时间 −41% · 成本 −26% · token −45%；即便如此，98%
+          的高风险逻辑交付时都带着测试（没有它只有 68%）。
+        </p>
+
+        <!-- Badges -->
+        <div
+          class="flex flex-wrap items-center justify-center gap-2 mb-12 animate-fade-up"
+          style="animation-delay: 0.5s"
+        >
+          <span
+            class="px-3 py-1 rounded-md bg-ink-850 border border-ink-700 text-xs font-mono text-ink-200"
+            >⭐ 211k stars</span
+          >
+          <span
+            class="px-3 py-1 rounded-md bg-ink-850 border border-ink-700 text-xs font-mono text-ink-200"
+            >v5.4.0</span
+          >
+          <span
+            class="px-3 py-1 rounded-md bg-ink-850 border border-ink-700 text-xs font-mono text-ink-200"
+            >20 agents</span
+          >
+          <span
+            class="px-3 py-1 rounded-md bg-ink-850 border border-ink-700 text-xs font-mono text-ink-200"
+            >MIT</span
+          >
+        </div>
+
+        <!-- Key Metrics -->
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto mb-10 animate-fade-up"
+          style="animation-delay: 0.55s"
+        >
+          <div class="p-5 rounded-xl border border-ink-800 bg-ink-900/60 backdrop-blur">
+            <div class="text-3xl md:text-4xl font-bold text-accent mb-1">−53%</div>
+            <div class="text-xs text-ink-400 uppercase tracking-wider">代码量</div>
+          </div>
+          <div class="p-5 rounded-xl border border-ink-800 bg-ink-900/60 backdrop-blur">
+            <div class="text-3xl md:text-4xl font-bold text-warm mb-1">−26%</div>
+            <div class="text-xs text-ink-400 uppercase tracking-wider">成本</div>
+          </div>
+          <div class="p-5 rounded-xl border border-ink-800 bg-ink-900/60 backdrop-blur">
+            <div class="text-3xl md:text-4xl font-bold text-accent mb-1">−41%</div>
+            <div class="text-xs text-ink-400 uppercase tracking-wider">耗时</div>
+          </div>
+          <div class="p-5 rounded-xl border border-ink-800 bg-ink-900/60 backdrop-blur">
+            <div class="text-3xl md:text-4xl font-bold text-warm mb-1">−45%</div>
+            <div class="text-xs text-ink-400 uppercase tracking-wider">Token</div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div
+          class="flex flex-wrap items-center justify-center gap-3 animate-fade-up"
+          style="animation-delay: 0.65s"
+        >
+          <a
+            href="#install"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-ink-950 font-semibold hover:bg-accent-soft transition shadow-lg shadow-accent/20"
+          >
+            <span>立即安装</span>
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/DietrichGebert/ponytail"
+            target="_blank"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-ink-700 hover:border-ink-600 hover:bg-ink-850 transition"
+          >
+            <span>查看仓库</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Marquee strip -->
+      <div class="relative mt-24 overflow-hidden border-y border-ink-800/60 bg-ink-900/40">
+        <div class="flex marquee-track whitespace-nowrap py-3">
+          <div class="flex items-center gap-12 px-6 text-sm text-ink-400 font-mono">
+            <span>335 行 → 10 行</span><span class="text-ink-700">·</span> <span>代码 −53%</span
+            ><span class="text-ink-700">·</span> <span>Opus 5.5</span
+            ><span class="text-ink-700">·</span> <span>Sonnet</span
+            ><span class="text-ink-700">·</span> <span>Opus</span
+            ><span class="text-ink-700">·</span> <span>n=5 · 39 个任务</span
+            ><span class="text-ink-700">·</span> <span>tiangolo/full-stack-fastapi-template</span
+            ><span class="text-ink-700">·</span>
+          </div>
+          <div class="flex items-center gap-12 px-6 text-sm text-ink-400 font-mono">
+            <span>335 行 → 10 行</span><span class="text-ink-700">·</span> <span>代码 −53%</span
+            ><span class="text-ink-700">·</span> <span>Opus 5.5</span
+            ><span class="text-ink-700">·</span> <span>Sonnet</span
+            ><span class="text-ink-700">·</span> <span>Opus</span
+            ><span class="text-ink-700">·</span> <span>n=5 · 39 个任务</span
+            ><span class="text-ink-700">·</span> <span>tiangolo/full-stack-fastapi-template</span
+            ><span class="text-ink-700">·</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="py-24 border-t border-ink-800/60">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="grid md:grid-cols-[1fr_2fr] gap-10 items-start">
+          <div class="text-sm font-mono text-accent uppercase tracking-widest">// 你认识他</div>
+          <div class="prose-cn text-lg text-ink-200">
+            <p>
+              长马尾，椭圆眼镜。在公司待的时间比版本控制系统还久。
+              你给他看五十行代码；他看一眼，什么都不说，删到只剩一行。
+            </p>
+            <p>
+              Ponytail 把他请进了你的 AI agent。<strong
+                >代码 −53% · 时间 −41% · 成本 −26% · token −45%</strong
+              >——即便如此，98% 的高风险逻辑交付时都带着测试（没有它只有
+              68%）。在代码本身已经极简的任务上则几乎为零。
+            </p>
+            <p class="text-ink-400 text-base">
+              规则从来不是"越少 token
+              越好"。规则是：只写任务真正需要的代码，绝不砍掉校验、错误处理、安全性和无障碍。让代码变小的原因是"够用"，而不是"打高尔夫球"。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BEFORE / AFTER ============ -->
+    <section class="py-24 border-t border-ink-800/60 bg-ink-900/30">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">
+            // 用前 / 用后
+          </div>
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight">一个日期选择器的故事</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- BEFORE -->
+          <div class="group rounded-2xl border border-ink-800 bg-ink-900/80 overflow-hidden">
+            <div
+              class="flex items-center justify-between px-5 py-3 border-b border-ink-800 bg-ink-850"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/60"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-warm/60"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-accent/60"></span>
+                <span class="ml-3 text-xs font-mono text-ink-400"
+                  >无 ponytail · DatePicker.tsx</span
+                >
+              </div>
+              <span
+                class="px-2 py-0.5 rounded text-xs font-mono bg-rose-500/10 text-rose-300 border border-rose-500/20"
+                >335 行</span
+              >
+            </div>
+            <pre
+              class="p-5 text-sm text-ink-300 font-mono overflow-x-auto leading-relaxed"
+            ><code><span class="text-ink-500">// "我先装个 flatpickr 吧"</span>
 <span class="text-sky-300">import</span> flatpickr <span class="text-sky-300">from</span> <span class="text-warm">"flatpickr"</span>;
 <span class="text-sky-300">import</span> <span class="text-warm">"flatpickr/dist/flatpickr.min.css"</span>;
 
@@ -343,21 +297,30 @@
 }
 
 <span class="text-ink-500">// 样式、时区讨论、Disabled 状态、...</span>
-<span class="text-ink-500">// 另外 387 行...</span></code></pre>
-        </div>
-
-        <!-- AFTER -->
-        <div class="group rounded-2xl border border-accent/30 bg-ink-900/80 overflow-hidden shadow-lg shadow-accent/5">
-          <div class="flex items-center justify-between px-5 py-3 border-b border-accent/20 bg-accent/5">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/60"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-warm/60"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-accent/60"></span>
-              <span class="ml-3 text-xs font-mono text-ink-300">ponytail · index.html</span>
-            </div>
-            <span class="px-2 py-0.5 rounded text-xs font-mono bg-accent/15 text-accent border border-accent/30">23 行</span>
+<span class="text-ink-500">// 因此另外还有约 325 行...</span></code></pre>
           </div>
-          <pre class="p-5 text-sm text-ink-200 font-mono overflow-x-auto leading-relaxed"><code><span class="text-ink-500">&lt;!-- ponytail: 浏览器自带一个 --&gt;</span>
+
+          <!-- AFTER -->
+          <div
+            class="group rounded-2xl border border-accent/30 bg-ink-900/80 overflow-hidden shadow-lg shadow-accent/5"
+          >
+            <div
+              class="flex items-center justify-between px-5 py-3 border-b border-accent/20 bg-accent/5"
+            >
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/60"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-warm/60"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-accent/60"></span>
+                <span class="ml-3 text-xs font-mono text-ink-300">ponytail · index.html</span>
+              </div>
+              <span
+                class="px-2 py-0.5 rounded text-xs font-mono bg-accent/15 text-accent border border-accent/30"
+                >10 行</span
+              >
+            </div>
+            <pre
+              class="p-5 text-sm text-ink-200 font-mono overflow-x-auto leading-relaxed"
+            ><code><span class="text-ink-500">&lt;!-- ponytail: 浏览器自带一个 --&gt;</span>
 &lt;<span class="text-rose-300">input</span> <span class="text-warm">type</span>=<span class="text-warm">"date"</span> /&gt;
 
 <span class="text-ink-500">{/* 没了。零依赖。
@@ -368,256 +331,500 @@
 <span class="text-ink-500">// 同样的原则也适用于拾色器：</span>
 &lt;<span class="text-rose-300">input</span> <span class="text-warm">type</span>=<span class="text-warm">"color"</span> /&gt;
 
-<span class="text-ink-500">// 287 行 → 23 行。</span></code></pre>
+<span class="text-ink-500">// 335 行 → 10 行：复用已有的 Input，浏览器自带日历。</span></code></pre>
+          </div>
         </div>
-      </div>
 
-      <p class="text-center text-ink-400 mt-8 text-sm">
-        更多"幸存者"见 <a href="https://github.com/DietrichGebert/ponytail/tree/main/examples" target="_blank" class="text-accent hover:underline">examples/</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ============ DATA ============ -->
-  <section id="data" class="py-24 border-t border-ink-800/60">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-12">
-        <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">// 数据</div>
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">最诚实的衡量</h2>
-        <p class="text-ink-400 max-w-2xl mx-auto leading-relaxed">
-          让一个真实的 agent 做真实的工作：一个无头的 Claude Code 会话，去改
-          <a href="https://github.com/fastapi/full-stack-fastapi-template" target="_blank" class="text-accent hover:underline">tiangolo 的 full-stack-fastapi-template</a>
-          （一个真实的 FastAPI + React 仓库），按它留下的 <code class="text-ink-200">git diff</code> 评分。
+        <p class="text-center text-ink-400 mt-8 text-sm">
+          更多"幸存者"见
+          <a
+            href="https://github.com/DietrichGebert/ponytail/tree/main/examples"
+            target="_blank"
+            class="text-accent hover:underline"
+            >examples/</a
+          >
         </p>
       </div>
+    </section>
 
-      <!-- Chart -->
-      <div class="rounded-2xl border border-ink-800 bg-ink-900/40 p-6 mb-10">
-        <img src="assets/benchmark-agentic.svg" alt="每条分支相对于无 skill 基线的百分比" class="w-full h-auto" />
-      </div>
+    <!-- ============ DATA ============ -->
+    <section id="data" class="py-24 border-t border-ink-800/60">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">// 数据</div>
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">数据（Ponytail 5）</h2>
+          <p class="text-ink-400 max-w-2xl mx-auto leading-relaxed">
+            在 Claude Code 中测得，同一个智能体分别在启用和不启用该 skill 时运行：39 个任务（Opus
+            5.5，每任务 5 次），其中包括一个真实的 FastAPI + React 仓库——去改
+            <a
+              href="https://github.com/fastapi/full-stack-fastapi-template"
+              target="_blank"
+              class="text-accent hover:underline"
+              >tiangolo 的 full-stack-fastapi-template</a
+            >
+            （一个真实的 FastAPI + React 仓库），按它留下的
+            <code class="text-ink-200">git diff</code> 评分。
+          </p>
+        </div>
 
-      <!-- Table -->
-      <div class="overflow-hidden rounded-2xl border border-ink-800 bg-ink-900/60">
-        <table class="w-full text-sm">
-          <thead class="bg-ink-850 border-b border-ink-800">
-            <tr>
-              <th class="px-5 py-4 text-left font-medium text-ink-300">vs 无 skill 基线</th>
-              <th class="px-5 py-4 text-right font-medium text-ink-300">LOC</th>
-              <th class="px-5 py-4 text-right font-medium text-ink-300">tokens</th>
-              <th class="px-5 py-4 text-right font-medium text-ink-300">cost</th>
-              <th class="px-5 py-4 text-right font-medium text-ink-300">time</th>
-              <th class="px-5 py-4 text-right font-medium text-ink-300">safe</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-ink-800">
-            <tr class="bg-accent/5">
-              <td class="px-5 py-4 font-semibold text-accent">ponytail</td>
-              <td class="px-5 py-4 text-right font-mono"><span class="text-accent font-semibold">−54%</span></td>
-              <td class="px-5 py-4 text-right font-mono"><span class="text-accent font-semibold">−22%</span></td>
-              <td class="px-5 py-4 text-right font-mono"><span class="text-accent font-semibold">−20%</span></td>
-              <td class="px-5 py-4 text-right font-mono"><span class="text-accent font-semibold">−27%</span></td>
-              <td class="px-5 py-4 text-right font-mono text-accent font-semibold">100%</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-4 text-ink-300">caveman（精简措辞对照组）</td>
-              <td class="px-5 py-4 text-right font-mono text-ink-300">−20%</td>
-              <td class="px-5 py-4 text-right font-mono text-rose-300">+7%</td>
-              <td class="px-5 py-4 text-right font-mono text-rose-300">+3%</td>
-              <td class="px-5 py-4 text-right font-mono text-rose-300">+2%</td>
-              <td class="px-5 py-4 text-right font-mono text-ink-300">100%</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-4 text-ink-300">"YAGNI + 一行流"提示</td>
-              <td class="px-5 py-4 text-right font-mono text-ink-300">−33%</td>
-              <td class="px-5 py-4 text-right font-mono text-ink-300">−14%</td>
-              <td class="px-5 py-4 text-right font-mono text-ink-300">−21%</td>
-              <td class="px-5 py-4 text-right font-mono text-ink-300">−30%</td>
-              <td class="px-5 py-4 text-right font-mono text-warm">95%</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+        <!-- Chart -->
+        <div class="rounded-2xl border border-ink-800 bg-ink-900/40 p-6 mb-10">
+          <img
+            src="/assets/v5/chart-zh-CN.png"
+            alt="相对于无 skill 基线的比例。代码行数：Ponytail v4.13 为 52%，Ponytail 5 为 47%。输出 token：57% 和 55%。成本：84% 和 74%。时间：62% 和 59%。"
+            class="w-full h-auto"
+          />
+          <img
+            src="/assets/v5/tests-zh-CN.png"
+            alt="代码少了一半，却更好：98% 的高风险逻辑交付时带着测试（无 skill 时 68%）；智能体自己写的测试能抓到 66% 的注入 bug（无 skill 时 46%）。"
+            class="w-full h-auto mt-6"
+          />
+        </div>
 
-      <p class="text-center text-ink-400 mt-6 text-sm">
-        ponytail 是唯一在所有指标上都下降的那一臂，也是唯一同时保持满分安全性的那一臂。
-        <a href="https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-06-18-agentic.md" target="_blank" class="text-accent hover:underline">完整方法与每个任务的明细表 →</a>
-      </p>
-    </div>
-  </section>
+        <!-- Table -->
+        <div class="overflow-hidden rounded-2xl border border-ink-800 bg-ink-900/60">
+          <table class="w-full text-sm">
+            <thead class="bg-ink-850 border-b border-ink-800">
+              <tr>
+                <th class="px-5 py-4 text-left font-medium text-ink-300">vs 无 skill 基线</th>
+                <th class="px-5 py-4 text-right font-medium text-ink-300">LOC</th>
+                <th class="px-5 py-4 text-right font-medium text-ink-300">tokens</th>
+                <th class="px-5 py-4 text-right font-medium text-ink-300">cost</th>
+                <th class="px-5 py-4 text-right font-medium text-ink-300">time</th>
+                <th class="px-5 py-4 text-right font-medium text-ink-300">safe</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ink-800">
+              <tr class="bg-accent/5">
+                <td class="px-5 py-4 font-semibold text-accent">ponytail</td>
+                <td class="px-5 py-4 text-right font-mono">
+                  <span class="text-accent font-semibold">−53%</span>
+                </td>
+                <td class="px-5 py-4 text-right font-mono">
+                  <span class="text-accent font-semibold">−45%</span>
+                </td>
+                <td class="px-5 py-4 text-right font-mono">
+                  <span class="text-accent font-semibold">−26%</span>
+                </td>
+                <td class="px-5 py-4 text-right font-mono">
+                  <span class="text-accent font-semibold">−41%</span>
+                </td>
+                <td class="px-5 py-4 text-right font-mono text-accent font-semibold">100%</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 text-ink-300">caveman（精简措辞对照组）</td>
+                <td class="px-5 py-4 text-right font-mono text-ink-300">−20%</td>
+                <td class="px-5 py-4 text-right font-mono text-rose-300">+7%</td>
+                <td class="px-5 py-4 text-right font-mono text-rose-300">+3%</td>
+                <td class="px-5 py-4 text-right font-mono text-rose-300">+2%</td>
+                <td class="px-5 py-4 text-right font-mono text-ink-300">100%</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 text-ink-300">"YAGNI + 一行流"提示</td>
+                <td class="px-5 py-4 text-right font-mono text-ink-300">−33%</td>
+                <td class="px-5 py-4 text-right font-mono text-ink-300">−14%</td>
+                <td class="px-5 py-4 text-right font-mono text-ink-300">−21%</td>
+                <td class="px-5 py-4 text-right font-mono text-ink-300">−30%</td>
+                <td class="px-5 py-4 text-right font-mono text-warm">95%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-  <!-- ============ HOW IT WORKS ============ -->
-  <section id="how" class="py-24 border-t border-ink-800/60 bg-ink-900/30">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="text-center mb-14">
-        <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">// 工作原理</div>
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">阶梯</h2>
-        <p class="text-ink-400 max-w-2xl mx-auto">
-          动手写代码之前，agent 停在第一档能撑住的地方。
+        <p class="text-center text-ink-400 mt-6 text-sm">
+          盲测中 Ponytail 5 以 110 比 67 胜过上一版；6 个安全任务全部 30
+          次通过：代码更少，安全一点不少。
+          <a
+            href="https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-10-07-agentic.md"
+            target="_blank"
+            class="text-accent hover:underline"
+            >完整方法与每个任务的明细表 →</a
+          >
         </p>
       </div>
+    </section>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group">
-          <div class="flex items-start gap-4 mb-3">
-            <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent">01</span>
-            <div>
-              <div class="font-semibold text-ink-100 mb-1">YAGNI</div>
-              <div class="text-xs text-ink-400 font-mono">这东西真的需要存在吗？</div>
-            </div>
+    <!-- V5 showcase -->
+    <section class="py-24 border-t border-ink-800/60">
+      <div class="max-w-6xl mx-auto px-6 space-y-16">
+        <div>
+          <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">
+            // Ponytail 5
           </div>
-          <p class="text-sm text-ink-300 leading-relaxed">
-            不需要 → <span class="text-rose-300">跳过</span>。别为"将来可能用到"的东西埋桩。
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">从头重建</h2>
+          <img
+            src="/assets/v5/beforeafter-zh-CN.png"
+            alt="给前端加日期选择器：没有 skill 335 行手写日历，Ponytail 5 一个 10 行文件复用已有 Input 并用 type date。"
+            class="w-full rounded-2xl border border-ink-800"
+          />
+        </div>
+        <div>
+          <img
+            src="/assets/v5/review-zh-CN.png"
+            alt="审查，从头重建：必须修复的 Atom feed 崩溃，写明是什么、问题、修复与不修的后果；diff 外问题 100% 找到（无 skill 78%）。"
+            class="w-full rounded-2xl border border-ink-800"
+          />
+          <p class="text-ink-400 mt-4 leading-relaxed">
+            <strong class="text-ink-100">审查重建：</strong
+            >不再只找可删的代码——读改动涉及的全部代码，查
+            bug、安全、真实负载、缺失测试、速度与可删项。
           </p>
         </div>
-
-        <div class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group">
-          <div class="flex items-start gap-4 mb-3">
-            <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent">02</span>
-            <div>
-              <div class="font-semibold text-ink-100 mb-1">标准库</div>
-              <div class="text-xs text-ink-400 font-mono">标准库能做？</div>
-            </div>
-          </div>
-          <p class="text-sm text-ink-300 leading-relaxed">
-            用它。永远比引入依赖更轻、更稳、更可移植。
+        <div>
+          <img
+            src="/assets/v5/audit-zh-CN.png"
+            alt="审计，从头重建：整个仓库按优先级排行，先修 1（1200 的办公室批次完全失败）。"
+            class="w-full rounded-2xl border border-ink-800"
+          />
+          <p class="text-ink-400 mt-4 leading-relaxed">
+            <strong class="text-ink-100">审计重建：</strong
+            >先摸清入口与数据流，再排序告诉你先修哪个。
           </p>
         </div>
-
-        <div class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group">
-          <div class="flex items-start gap-4 mb-3">
-            <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent">03</span>
-            <div>
-              <div class="font-semibold text-ink-100 mb-1">平台原生</div>
-              <div class="text-xs text-ink-400 font-mono">平台原生功能能做？</div>
-            </div>
+        <div>
+          <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">
+            // 5.4 新功能：从任务到 PR
           </div>
-          <p class="text-sm text-ink-300 leading-relaxed">
-            用它。<code class="text-accent">&lt;input type="date"&gt;</code>、<code class="text-accent">&lt;input type="color"&gt;</code>、<code class="text-accent">&lt;dialog&gt;</code>，浏览器已经替你写好了。
+          <img
+            src="/assets/task-to-pr/flow.png"
+            alt="任务到 PR：复述计划、点头后在 worktree 写代码测试开 PR，最多 10 轮全新审查者行内评论循环，从不合并。"
+            class="w-full rounded-2xl border border-ink-800"
+          />
+          <p class="text-ink-400 mt-4 leading-relaxed">
+            <code class="text-accent">/ponytail-task-to-pr</code>：你给任务，它在自己的
+            worktree/分支里完成并开 PR，每轮全新审查者通读全 PR
+            留行内评论，逐条修复回复解决，直到一轮无发现（最多 10 轮）。
           </p>
         </div>
-
-        <div class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group">
-          <div class="flex items-start gap-4 mb-3">
-            <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent">04</span>
-            <div>
-              <div class="font-semibold text-ink-100 mb-1">已安装依赖</div>
-              <div class="text-xs text-ink-400 font-mono">已安装的依赖能做？</div>
-            </div>
+        <div>
+          <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">
+            // 5.3 新功能：信息栏与看板
           </div>
-          <p class="text-sm text-ink-300 leading-relaxed">
-            用它。先翻翻 <code class="text-accent">package.json</code>，别急着 <code class="text-accent">npm i</code>。
+          <img
+            src="/assets/band/band.png"
+            alt="Claude Code 提示框上方的 ponytail 信息栏：成本、token、智能体时间、复用率与测试状态。"
+            class="w-full rounded-2xl border border-ink-800"
+          />
+          <p class="text-ink-400 mt-4 leading-relaxed">
+            提示框上方显示当前任务的成本、token、智能体时间、复用率与测试是否通过。`/ponytail band`
+            可切换显示，`/ponytail band import` 导入历史会话。
           </p>
-        </div>
-
-        <div class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group">
-          <div class="flex items-start gap-4 mb-3">
-            <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent">05</span>
-            <div>
-              <div class="font-semibold text-ink-100 mb-1">一行能搞定？</div>
-              <div class="text-xs text-ink-400 font-mono">一行能搞定？</div>
-            </div>
-          </div>
-          <p class="text-sm text-ink-300 leading-relaxed">
-            一行。可读性比行数重要 —— 但当二者重合时，行数赢。
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl border border-rose-500/20 bg-rose-500/5 hover:border-rose-500/40 transition group">
-          <div class="flex items-start gap-4 mb-3">
-            <span class="flex-shrink-0 w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center font-mono font-semibold text-rose-300">06</span>
-            <div>
-              <div class="font-semibold text-ink-100 mb-1">都不行？</div>
-              <div class="text-xs text-ink-400 font-mono">再写最小可用的实现</div>
-            </div>
-          </div>
-          <p class="text-sm text-ink-300 leading-relaxed">
-            只有走到这里才写代码。<strong class="text-warm">校验、错误处理、安全、无障碍</strong>，永远不在砍掉之列。
-          </p>
+          <img
+            src="/assets/band/board.png"
+            alt="ponytail 本地看板：成本与智能体时间随项目变化、最近会话与活跃天数。"
+            class="w-full rounded-2xl border border-ink-800 mt-6"
+          />
         </div>
       </div>
+    </section>
 
-      <p class="text-center text-ink-400 mt-12 text-sm max-w-2xl mx-auto">
-        懒，但不是疏忽。<span class="text-ink-200">信任边界的校验、丢数据的处理、安全、无障碍，这些永远不在砍掉之列。</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- ============ INSTALL ============ -->
-  <section id="install" class="py-24 border-t border-ink-800/60">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="text-center mb-12">
-        <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">// 安装</div>
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">ponytail 让你付出的最大努力</h2>
-        <p class="text-ink-400 max-w-2xl mx-auto">
-          也就这样。一次命令，针对你的 agent。
-        </p>
-      </div>
-
-      <!-- Tabs -->
-      <div class="rounded-2xl border border-ink-800 bg-ink-900/60 overflow-hidden">
-        <div class="flex overflow-x-auto border-b border-ink-800 bg-ink-850/60 px-2 py-2 gap-1" id="tabs">
-          <button data-target="claude" data-active="true" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition">Claude Code</button>
-          <button data-target="codex" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition">Codex</button>
-          <button data-target="copilot" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition">Copilot CLI</button>
-          <button data-target="opencode" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition">OpenCode</button>
-          <button data-target="gemini" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition">Gemini CLI</button>
-          <button data-target="pi" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition">Pi / CodeWhale</button>
-          <button data-target="openclaw" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition">OpenClaw</button>
-          <button data-target="other" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition">其它 IDE</button>
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="py-24 border-t border-ink-800/60 bg-ink-900/30">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-14">
+          <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">
+            // 工作原理
+          </div>
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">阶梯</h2>
+          <p class="text-ink-400 max-w-2xl mx-auto">
+            动手写代码之前，agent 停在第一档能撑住的地方。
+          </p>
         </div>
 
-        <div class="p-6 md:p-8">
-
-          <div data-panel="claude" class="tab-panel">
-            <p class="text-sm text-ink-400 mb-4">在 Claude Code 里跑两条命令即可。桌面端应用没有 <code class="text-ink-200">/plugin</code> 命令，改从界面里装：Customize → 个人插件旁的 + → Create plugin and add marketplace → Add from repository。</p>
-            <div class="space-y-3">
-              <div class="relative group">
-                <div class="text-xs text-ink-500 font-mono mb-1.5 uppercase tracking-wider">终端</div>
-                <pre class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> /plugin marketplace add DietrichGebert/ponytail
-<span class="text-ink-500">$</span> /plugin install ponytail@ponytail</code></pre>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div
+            class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group"
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent"
+                >01</span
+              >
+              <div>
+                <div class="font-semibold text-ink-100 mb-1">YAGNI</div>
+                <div class="text-xs text-ink-400 font-mono">这东西真的需要存在吗？</div>
               </div>
             </div>
+            <p class="text-sm text-ink-300 leading-relaxed">
+              不需要 → <span class="text-rose-300">跳过</span>。别为"将来可能用到"的东西埋桩。
+            </p>
           </div>
 
-          <div data-panel="codex" class="tab-panel hidden">
-            <p class="text-sm text-ink-400 mb-4">装完之后在 Codex 里打开 <code class="text-ink-200">/plugins</code> 选中 Ponytail marketplace 并安装；再打开 <code class="text-ink-200">/hooks</code> 审阅并信任它的两个生命周期钩子。桌面端应用装完重启即加载。</p>
-            <pre class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> codex plugin marketplace add DietrichGebert/ponytail
-<span class="text-ink-500">$</span> codex</code></pre>
+          <div
+            class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group"
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent"
+                >02</span
+              >
+              <div>
+                <div class="font-semibold text-ink-100 mb-1">标准库</div>
+                <div class="text-xs text-ink-400 font-mono">标准库能做？</div>
+              </div>
+            </div>
+            <p class="text-sm text-ink-300 leading-relaxed">
+              用它。永远比引入依赖更轻、更稳、更可移植。
+            </p>
           </div>
 
-          <div data-panel="copilot" class="tab-panel hidden">
-            <p class="text-sm text-ink-400 mb-4">交互式会话中也可以用斜杠等价命令。Copilot CLI 按插件名对命令做命名空间隔离，例如 <code class="text-ink-200">/ponytail:ponytail ultra</code>。</p>
-            <pre class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> copilot plugin marketplace add DietrichGebert/ponytail
+          <div
+            class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group"
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent"
+                >03</span
+              >
+              <div>
+                <div class="font-semibold text-ink-100 mb-1">平台原生</div>
+                <div class="text-xs text-ink-400 font-mono">平台原生功能能做？</div>
+              </div>
+            </div>
+            <p class="text-sm text-ink-300 leading-relaxed">
+              用它。<code class="text-accent">&lt;input type="date"&gt;</code>、<code
+                class="text-accent"
+                >&lt;input type="color"&gt;</code
+              >、<code class="text-accent">&lt;dialog&gt;</code>，浏览器已经替你写好了。
+            </p>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group"
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent"
+                >04</span
+              >
+              <div>
+                <div class="font-semibold text-ink-100 mb-1">已安装依赖</div>
+                <div class="text-xs text-ink-400 font-mono">已安装的依赖能做？</div>
+              </div>
+            </div>
+            <p class="text-sm text-ink-300 leading-relaxed">
+              用它。先翻翻 <code class="text-accent">package.json</code>，别急着
+              <code class="text-accent">npm i</code>。
+            </p>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-ink-800 bg-ink-900/80 hover:border-accent/40 transition group"
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="flex-shrink-0 w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center font-mono font-semibold text-accent"
+                >05</span
+              >
+              <div>
+                <div class="font-semibold text-ink-100 mb-1">一行能搞定？</div>
+                <div class="text-xs text-ink-400 font-mono">一行能搞定？</div>
+              </div>
+            </div>
+            <p class="text-sm text-ink-300 leading-relaxed">
+              一行。可读性比行数重要 —— 但当二者重合时，行数赢。
+            </p>
+          </div>
+
+          <div
+            class="p-6 rounded-2xl border border-rose-500/20 bg-rose-500/5 hover:border-rose-500/40 transition group"
+          >
+            <div class="flex items-start gap-4 mb-3">
+              <span
+                class="flex-shrink-0 w-10 h-10 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center font-mono font-semibold text-rose-300"
+                >06</span
+              >
+              <div>
+                <div class="font-semibold text-ink-100 mb-1">都不行？</div>
+                <div class="text-xs text-ink-400 font-mono">再写最小可用的实现</div>
+              </div>
+            </div>
+            <p class="text-sm text-ink-300 leading-relaxed">
+              只有走到这里才写代码。<strong class="text-warm">校验、错误处理、安全、无障碍</strong
+              >，永远不在砍掉之列。
+            </p>
+          </div>
+        </div>
+
+        <p class="text-center text-ink-400 mt-12 text-sm max-w-2xl mx-auto">
+          懒，但不是疏忽。<span class="text-ink-200"
+            >信任边界的校验、丢数据的处理、安全、无障碍，这些永远不在砍掉之列。</span
+          >
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ INSTALL ============ -->
+    <section id="install" class="py-24 border-t border-ink-800/60">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">// 安装</div>
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+            ponytail 让你付出的最大努力
+          </h2>
+          <p class="text-ink-400 max-w-2xl mx-auto">也就这样。一次命令，针对你的 agent。</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="rounded-2xl border border-ink-800 bg-ink-900/60 overflow-hidden">
+          <div
+            class="flex overflow-x-auto border-b border-ink-800 bg-ink-850/60 px-2 py-2 gap-1"
+            id="tabs"
+          >
+            <button
+              data-target="claude"
+              data-active="true"
+              class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition"
+            >
+              Claude Code
+            </button>
+            <button
+              data-target="codex"
+              class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition"
+            >
+              Codex
+            </button>
+            <button
+              data-target="copilot"
+              class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition"
+            >
+              Copilot CLI
+            </button>
+            <button
+              data-target="opencode"
+              class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition"
+            >
+              OpenCode
+            </button>
+            <button
+              data-target="gemini"
+              class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition"
+            >
+              Gemini CLI
+            </button>
+            <button
+              data-target="pi"
+              class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition"
+            >
+              Pi / CodeWhale
+            </button>
+            <button
+              data-target="openclaw"
+              class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition"
+            >
+              OpenClaw
+            </button>
+            <button
+              data-target="other"
+              class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium text-ink-300 border border-transparent hover:text-white transition"
+            >
+              其它 IDE
+            </button>
+          </div>
+
+          <div class="p-6 md:p-8">
+            <div data-panel="claude" class="tab-panel">
+              <p class="text-sm text-ink-400 mb-4">
+                在 Claude Code 里跑两条命令即可。桌面端应用没有
+                <code class="text-ink-200">/plugin</code> 命令，改从界面里装：Customize →
+                个人插件旁的 + → Create plugin and add marketplace → Add from repository。
+              </p>
+              <div class="space-y-3">
+                <div class="relative group">
+                  <div class="text-xs text-ink-500 font-mono mb-1.5 uppercase tracking-wider">
+                    终端
+                  </div>
+                  <pre
+                    class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"
+                  ><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> /plugin marketplace add DietrichGebert/ponytail
+<span class="text-ink-500">$</span> /plugin install ponytail@ponytail</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div data-panel="codex" class="tab-panel hidden">
+              <p class="text-sm text-ink-400 mb-4">
+                装完之后在 Codex 里打开 <code class="text-ink-200">/plugins</code> 选中 Ponytail
+                marketplace 并安装；再打开
+                <code class="text-ink-200">/hooks</code>
+                审阅并信任它的两个生命周期钩子。桌面端应用装完重启即加载。
+              </p>
+              <pre
+                class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"
+              ><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> codex plugin marketplace add DietrichGebert/ponytail
+<span class="text-ink-500">$</span> codex plugin add ponytail@ponytail</code></pre>
+            </div>
+
+            <div data-panel="copilot" class="tab-panel hidden">
+              <p class="text-sm text-ink-400 mb-4">
+                交互式会话中也可以用斜杠等价命令。Copilot CLI 按插件名对命令做命名空间隔离，例如
+                <code class="text-ink-200">/ponytail:ponytail ultra</code>。
+              </p>
+              <pre
+                class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"
+              ><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> copilot plugin marketplace add DietrichGebert/ponytail
 <span class="text-ink-500">$</span> copilot plugin install ponytail@ponytail
 
 <span class="text-ink-500"># 或者在交互式会话里：</span>
 /plugin marketplace add DietrichGebert/ponytail
 /plugin install ponytail@ponytail</code></pre>
-          </div>
+            </div>
 
-          <div data-panel="opencode" class="tab-panel hidden">
-            <p class="text-sm text-ink-400 mb-4">从本仓库的 checkout 启动 OpenCode，并在 <code class="text-ink-200">opencode.json</code> 中添加：</p>
-            <pre class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"><code class="text-sm text-ink-200 font-mono">{ "plugin": [<span class="text-warm">"./.opencode/plugins/ponytail.mjs"</span>] }</code></pre>
-            <p class="text-sm text-ink-400 mt-3">它会在每一轮把规则集按当前等级注入，并加上 <code class="text-ink-200">/ponytail</code> 命令。OpenCode 也会自动加载本仓库的 <code class="text-ink-200">AGENTS.md</code>，所以即使不挂插件，规则也照样生效。</p>
-          </div>
+            <div data-panel="opencode" class="tab-panel hidden">
+              <p class="text-sm text-ink-400 mb-4">
+                从本仓库的 checkout 启动 OpenCode，并在
+                <code class="text-ink-200">opencode.json</code> 中添加：
+              </p>
+              <pre
+                class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"
+              ><code class="text-sm text-ink-200 font-mono">{ "plugin": [<span class="text-warm">"./.opencode/plugins/ponytail.mjs"</span>] }</code></pre>
+              <p class="text-sm text-ink-400 mt-3">
+                它会在每一轮把规则集按当前等级注入，并加上
+                <code class="text-ink-200">/ponytail</code> 命令。OpenCode 也会自动加载本仓库的
+                <code class="text-ink-200">AGENTS.md</code>，所以即使不挂插件，规则也照样生效。
+              </p>
+            </div>
 
-          <div data-panel="gemini" class="tab-panel hidden">
-            <p class="text-sm text-ink-400 mb-4">它会在每个会话中把规则集作为常驻上下文加载，并注册 <code class="text-ink-200">/ponytail</code> 命令。<code class="text-ink-200">skills/</code> 也会一并交付，在任务需要时被激活。</p>
-            <pre class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> gemini extensions install https://github.com/DietrichGebert/ponytail</code></pre>
-            <p class="text-sm text-ink-400 mt-3">Antigravity CLI（Google 正把 Gemini CLI 重命名为 <code class="text-ink-200">agy</code>）同样可用：<code class="text-ink-200">agy plugin install https://github.com/DietrichGebert/ponytail</code>。</p>
-          </div>
+            <div data-panel="gemini" class="tab-panel hidden">
+              <p class="text-sm text-ink-400 mb-4">
+                它会在每个会话中把规则集作为常驻上下文加载，并注册
+                <code class="text-ink-200">/ponytail</code> 命令。<code class="text-ink-200"
+                  >skills/</code
+                >
+                也会一并交付，在任务需要时被激活。
+              </p>
+              <pre
+                class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"
+              ><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> gemini extensions install https://github.com/DietrichGebert/ponytail</code></pre>
+              <p class="text-sm text-ink-400 mt-3">
+                Antigravity CLI（Google 正把 Gemini CLI 重命名为
+                <code class="text-ink-200">agy</code>）同样可用：<code class="text-ink-200"
+                  >agy plugin install https://github.com/DietrichGebert/ponytail</code
+                >。
+              </p>
+            </div>
 
-          <div data-panel="pi" class="tab-panel hidden">
-            <p class="text-sm text-ink-400 mb-4">Pi agent harness 一行命令。CodeWhale 则是从项目根目录读取 <code class="text-ink-200">AGENTS.md</code>，零配置。</p>
-            <pre class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> pi install git:github.com/DietrichGebert/ponytail
+            <div data-panel="pi" class="tab-panel hidden">
+              <p class="text-sm text-ink-400 mb-4">
+                Pi agent harness 一行命令。CodeWhale 则是从项目根目录读取
+                <code class="text-ink-200">AGENTS.md</code>，零配置。
+              </p>
+              <pre
+                class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"
+              ><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> pi install git:github.com/DietrichGebert/ponytail
 
 <span class="text-ink-500"># CodeWhale:</span>
 把 AGENTS.md 拷到项目根目录，然后直接跑 codewhale。</code></pre>
-          </div>
+            </div>
 
-          <div data-panel="openclaw" class="tab-panel hidden">
-            <p class="text-sm text-ink-400 mb-4">从 ClawHub 把 ponytail 装成 OpenClaw skill。review、audit、debt、gain、help 这几个 skill 同理安装。</p>
-            <pre class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> clawhub install ponytail
+            <div data-panel="openclaw" class="tab-panel hidden">
+              <p class="text-sm text-ink-400 mb-4">
+                从 ClawHub 把 ponytail 装成 OpenClaw skill。review、audit、debt、gain、help 这几个
+                skill 同理安装。
+              </p>
+              <pre
+                class="rounded-xl bg-ink-950 border border-ink-800 px-5 py-4 overflow-x-auto"
+              ><code class="text-sm text-ink-200 font-mono"><span class="text-ink-500">$</span> clawhub install ponytail
 <span class="text-ink-500">$</span> clawhub install ponytail-review
 <span class="text-ink-500">$</span> clawhub install ponytail-audit
 <span class="text-ink-500">$</span> clawhub install ponytail-debt
@@ -626,244 +833,398 @@
 
 <span class="text-ink-500"># 不走 ClawHub：</span>
 cp -r .openclaw/skills/ponytail ~/.openclaw/skills/</code></pre>
-          </div>
+            </div>
 
-          <div data-panel="other" class="tab-panel hidden">
-            <p class="text-sm text-ink-400 mb-4">Cursor / Windsurf / Cline / Copilot (编辑器) / Aider / Kiro / Zed：从本仓库拷贝对应的规则文件。</p>
-            <ul class="space-y-2 text-sm text-ink-300">
-              <li class="flex items-center gap-2"><span class="text-accent">→</span> Cursor：<code class="text-ink-200">.cursor/rules/</code></li>
-              <li class="flex items-center gap-2"><span class="text-accent">→</span> Windsurf：<code class="text-ink-200">.windsurf/rules/</code></li>
-              <li class="flex items-center gap-2"><span class="text-accent">→</span> Cline：<code class="text-ink-200">.clinerules/</code></li>
-              <li class="flex items-center gap-2"><span class="text-accent">→</span> Copilot (编辑器)：<code class="text-ink-200">.github/copilot-instructions.md</code></li>
-              <li class="flex items-center gap-2"><span class="text-accent">→</span> Aider / CodeWhale：<code class="text-ink-200">AGENTS.md</code></li>
-              <li class="flex items-center gap-2"><span class="text-accent">→</span> Kiro：<code class="text-ink-200">.kiro/steering/ponytail.md</code> → <code class="text-ink-200">~/.kiro/steering/</code></li>
-              <li class="flex items-center gap-2"><span class="text-accent">→</span> Zed：<code class="text-ink-200">AGENTS.md</code></li>
-            </ul>
+            <div data-panel="other" class="tab-panel hidden">
+              <p class="text-sm text-ink-400 mb-4">
+                Cursor / Windsurf / Cline / Copilot (编辑器) / Aider / Kiro /
+                Zed：从本仓库拷贝对应的规则文件。
+              </p>
+              <ul class="space-y-2 text-sm text-ink-300">
+                <li class="flex items-center gap-2">
+                  <span class="text-accent">→</span> Cursor：<code class="text-ink-200"
+                    >.cursor/rules/</code
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-accent">→</span> Windsurf：<code class="text-ink-200"
+                    >.windsurf/rules/</code
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-accent">→</span> Cline：<code class="text-ink-200"
+                    >.clinerules/</code
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-accent">→</span> Copilot (编辑器)：<code class="text-ink-200"
+                    >.github/copilot-instructions.md</code
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-accent">→</span> Aider / CodeWhale：<code class="text-ink-200"
+                    >AGENTS.md</code
+                  >
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-accent">→</span> Kiro：<code class="text-ink-200"
+                    >.kiro/steering/ponytail.md</code
+                  >
+                  → <code class="text-ink-200">~/.kiro/steering/</code>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-accent">→</span> Zed：<code class="text-ink-200"
+                    >AGENTS.md</code
+                  >
+                </li>
+              </ul>
+            </div>
           </div>
-
         </div>
+
+        <p class="text-center text-ink-500 mt-6 text-xs leading-relaxed max-w-2xl mx-auto">
+          Claude Code 与 Codex 的插件会跑两个极小的 Node.js 生命周期钩子，所以
+          <code class="text-ink-300">node</code> 需要在你的 PATH 上（Nix / nvm
+          用户注意：必须在非交互式 shell 的 PATH 里）。如果没有，skills
+          仍能工作，常驻激活只是保持静默。
+        </p>
       </div>
+    </section>
 
-      <p class="text-center text-ink-500 mt-6 text-xs leading-relaxed max-w-2xl mx-auto">
-        Claude Code 与 Codex 的插件会跑两个极小的 Node.js 生命周期钩子，所以 <code class="text-ink-300">node</code> 需要在你的 PATH 上（Nix / nvm 用户注意：必须在非交互式 shell 的 PATH 里）。如果没有，skills 仍能工作，常驻激活只是保持静默。
-      </p>
-    </div>
-  </section>
-
-  <!-- ============ COMMANDS ============ -->
-  <section id="commands" class="py-24 border-t border-ink-800/60 bg-ink-900/30">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="text-center mb-12">
-        <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">// Commands</div>
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">一小撮命令</h2>
-        <p class="text-ink-400 max-w-2xl mx-auto">每个会话常驻启用，并附带下面这一小撮斜杠命令。</p>
-      </div>
-
-      <div class="overflow-hidden rounded-2xl border border-ink-800 bg-ink-900/60">
-        <table class="w-full text-sm">
-          <thead class="bg-ink-850 border-b border-ink-800">
-            <tr>
-              <th class="px-5 py-4 text-left font-medium text-ink-300 w-2/5">Command</th>
-              <th class="px-5 py-4 text-left font-medium text-ink-300">做什么</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-ink-800">
-            <tr>
-              <td class="px-5 py-4 font-mono text-accent">/ponytail [lite | full | ultra | off]</td>
-              <td class="px-5 py-4 text-ink-300">设置强度，或关掉。不带参数则报告当前等级。</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-4 font-mono text-accent">/ponytail-review</td>
-              <td class="px-5 py-4 text-ink-300">审查当前 diff 中的过度构建，返还一份待删清单。</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-4 font-mono text-accent">/ponytail-audit</td>
-              <td class="px-5 py-4 text-ink-300">审计整个仓库的过度构建，不只是 diff。</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-4 font-mono text-accent">/ponytail-debt</td>
-              <td class="px-5 py-4 text-ink-300">把之前 deferred 的 <code class="text-ink-200">ponytail:</code> 捷径收进账本，让"稍后"不会变成"永不"。</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-4 font-mono text-accent">/ponytail-gain</td>
-              <td class="px-5 py-4 text-ink-300">展示来自基准的实测影响榜（更少代码、更低成本、更高速度）。</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-4 font-mono text-accent">/ponytail-help</td>
-              <td class="px-5 py-4 text-ink-300">上面这些命令的速查。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="text-center text-ink-400 mt-6 text-sm">
-        命令需要支持 skill 的宿主（Claude Code、Codex、OpenCode、Gemini、pi）。在 Codex 中它们就是 skills，用 <code class="text-ink-200">@</code> 调用（<code class="text-ink-200">@ponytail-review</code>）。
-      </p>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section id="faq" class="py-24 border-t border-ink-800/60">
-    <div class="max-w-3xl mx-auto px-6">
-      <div class="text-center mb-12">
-        <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">// FAQ</div>
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">常见问题</h2>
-      </div>
-
-      <div class="space-y-3" id="faqList">
-
-        <details class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition">
-          <summary class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4">
-            <span class="font-semibold text-ink-100">需要配置文件吗？</span>
-            <span class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-          </summary>
-          <div class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4">
-            不需要。可以放一个可选的 <code class="text-ink-200">~/.config/ponytail/config.json</code>，或设 <code class="text-ink-200">PONYTAIL_DEFAULT_MODE</code> 环境变量来设定默认等级（<code class="text-ink-200">lite</code> / <code class="text-ink-200">full</code> / <code class="text-ink-200">ultra</code> / <code class="text-ink-200">off</code>），但都不是必填的。默认为 <code class="text-ink-200">full</code>。
+    <!-- ============ COMMANDS ============ -->
+    <section id="commands" class="py-24 border-t border-ink-800/60 bg-ink-900/30">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">
+            // Commands
           </div>
-        </details>
-
-        <details class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition">
-          <summary class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4">
-            <span class="font-semibold text-ink-100">我真就要那个 120 行的缓存类呢？</span>
-            <span class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-          </summary>
-          <div class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4">
-            不需要。你非要的话，他也会写。慢慢地。准确地。一边看着你。
-          </div>
-        </details>
-
-        <details class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition">
-          <summary class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4">
-            <span class="font-semibold text-ink-100">它能扩展吗？</span>
-            <span class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-          </summary>
-          <div class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4">
-            你没写出来的代码可以无限扩展。零 bug、零 CVE、100% uptime，亘古不变。
-          </div>
-        </details>
-
-        <details class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition">
-          <summary class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4">
-            <span class="font-semibold text-ink-100">为什么叫 "ponytail"？</span>
-            <span class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-          </summary>
-          <div class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4">
-            你懂的。
-          </div>
-        </details>
-
-        <details class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition">
-          <summary class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4">
-            <span class="font-semibold text-ink-100">怎么衡量"过度构建"？它会变懒吗？</span>
-            <span class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-          </summary>
-          <div class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4">
-            基准里有个独立的安全对照组，ponytail 在那里仍拿到 100%。规则从来不是"越少 token 越好" —— 规则是"只写任务真正需要的代码"。让代码变小的原因是"够用"，而不是"打高尔夫球"。
-          </div>
-        </details>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section class="py-24 border-t border-ink-800/60 bg-gradient-to-b from-ink-900/40 to-ink-950">
-    <div class="max-w-3xl mx-auto px-6 text-center">
-      <div class="text-6xl mb-6 animate-float inline-block">🎀</div>
-      <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-balance">他会感到欣慰。</h2>
-      <p class="text-xl text-ink-300 mb-3 italic">但他不会说。</p>
-      <p class="text-ink-400 mb-10 max-w-xl mx-auto leading-relaxed">
-        启动和切换模式的提示文本会显示当前模式。装一个，他就在你每次会话里悄悄地把多余的代码删掉。
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="https://github.com/DietrichGebert/ponytail" target="_blank"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-ink-950 font-semibold hover:bg-accent-soft transition shadow-lg shadow-accent/20">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.17a11 11 0 0 1 5.78 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.59.23 2.77.11 3.06.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.36-5.25 5.65.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          <span>前往 GitHub</span>
-        </a>
-        <a href="#install"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-ink-700 hover:border-ink-600 hover:bg-ink-850 transition">
-          <span>查看安装</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="border-t border-ink-800/60 py-12 bg-ink-950">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div>
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-xl">🎀</span>
-            <span class="font-mono font-semibold">ponytail</span>
-          </div>
-          <p class="text-sm text-ink-400 leading-relaxed max-w-xs">
-            那个懒惰的高级工程师 —— 现在常驻在你的 AI agent 里。
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">一小撮命令</h2>
+          <p class="text-ink-400 max-w-2xl mx-auto">
+            每个会话常驻启用，并附带下面这一小撮斜杠命令。
           </p>
         </div>
 
-        <div>
-          <div class="text-xs font-mono uppercase tracking-wider text-ink-500 mb-3">资源</div>
-          <ul class="space-y-2 text-sm text-ink-300">
-            <li><a href="https://github.com/DietrichGebert/ponytail" target="_blank" class="hover:text-accent transition">GitHub 仓库</a></li>
-            <li><a href="https://github.com/DietrichGebert/ponytail/tree/main/examples" target="_blank" class="hover:text-accent transition">Examples</a></li>
-            <li><a href="https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-06-18-agentic.md" target="_blank" class="hover:text-accent transition">完整基准报告</a></li>
-            <li><a href="https://github.com/DietrichGebert/ponytail/blob/main/docs/agent-portability.md" target="_blank" class="hover:text-accent transition">Agent portability</a></li>
-          </ul>
+        <div class="overflow-hidden rounded-2xl border border-ink-800 bg-ink-900/60">
+          <table class="w-full text-sm">
+            <thead class="bg-ink-850 border-b border-ink-800">
+              <tr>
+                <th class="px-5 py-4 text-left font-medium text-ink-300 w-2/5">Command</th>
+                <th class="px-5 py-4 text-left font-medium text-ink-300">做什么</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ink-800">
+              <tr>
+                <td class="px-5 py-4 font-mono text-accent">
+                  /ponytail [lite | full | ultra | off]
+                </td>
+                <td class="px-5 py-4 text-ink-300">设置强度，或关掉。不带参数则报告当前等级。</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-mono text-accent">/ponytail-review</td>
+                <td class="px-5 py-4 text-ink-300">
+                  像出了故障会被叫醒的资深开发者那样审查：bug、安全、真实负载、没有测试的高风险代码、慢的地方，以及可以删掉的东西。每条发现写清做什么、哪里出错、怎么修、不修会怎样。可用
+                  <code class="text-ink-200">uncommitted</code>/<code class="text-ink-200"
+                    >staged</code
+                  >/<code class="text-ink-200">branch</code> 或 PR 链接指定范围。
+                </td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-mono text-accent">/ponytail-audit</td>
+                <td class="px-5 py-4 text-ink-300">
+                  对整个仓库做同样的检查（先摸清入口与数据流），按优先级排出先修哪个，不只是列待删清单。
+                </td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-mono text-accent">/ponytail-debt</td>
+                <td class="px-5 py-4 text-ink-300">
+                  把推迟处理的
+                  <code class="text-ink-200">shortcut:</code>
+                  捷径收集成清单，免得"以后再说"变成"永远不做"。可用
+                  <code class="text-ink-200">/ponytail-debt &lt;你的词&gt;</code> 改标记词。
+                </td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-mono text-accent">/ponytail-gain</td>
+                <td class="px-5 py-4 text-ink-300">
+                  展示来自基准的实测影响榜（更少代码、更低成本、更高速度）。
+                </td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-mono text-accent">/ponytail band [on | off]</td>
+                <td class="px-5 py-4 text-ink-300">
+                  仅限 Claude Code：隐藏或显示提示框上方的信息栏。不带参数时切换，级别不变。
+                </td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-mono text-accent">/ponytail band import</td>
+                <td class="px-5 py-4 text-ink-300">
+                  仅限 Claude Code：把以前的会话连同成本、智能体时间和 token 加入看板。
+                </td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-mono text-accent">/ponytail-task-to-pr</td>
+                <td class="px-5 py-4 text-ink-300">
+                  5.4 新功能：把任务（工单/issue/文字）做成 GitHub
+                  PR，再一轮轮用全新审查者行内评论、修复回复，直到某一轮无发现。从不合并，只在你调用时运行。
+                </td>
+              </tr>
+              <tr>
+                <td class="px-5 py-4 font-mono text-accent">/ponytail-help</td>
+                <td class="px-5 py-4 text-ink-300">上面这些命令的速查。</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <div>
-          <div class="text-xs font-mono uppercase tracking-wider text-ink-500 mb-3">项目</div>
-          <ul class="space-y-2 text-sm text-ink-300">
-            <li>作者：<a href="https://github.com/DietrichGebert" target="_blank" class="hover:text-accent transition">@DietrichGebert</a></li>
-            <li>许可：<a href="https://github.com/DietrichGebert/ponytail/blob/main/LICENSE" target="_blank" class="hover:text-accent transition">MIT</a></li>
-            <li>适配 14 种 agent</li>
-            <li>最简短又能用的许可</li>
-          </ul>
+        <p class="text-center text-ink-400 mt-6 text-sm">
+          命令需要支持 skill 的宿主（Claude Code、Codex、Devin CLI、OpenCode、Gemini、Antigravity
+          CLI、pi、Hermes Agent、Qoder、Grok Build）。在 Codex CLI 与 IDE 扩展中用
+          <code class="text-ink-200">$ponytail:ponytail-review</code> 调用；装了 hooks 的 Cursor
+          只支持
+          <code class="text-ink-200">/ponytail</code>
+          级别切换。仅指令适配器只加载常驻规则、不含命令。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="py-24 border-t border-ink-800/60">
+      <div class="max-w-3xl mx-auto px-6">
+        <div class="text-center mb-12">
+          <div class="text-sm font-mono text-accent uppercase tracking-widest mb-3">// FAQ</div>
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight">常见问题</h2>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <details
+            class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition"
+          >
+            <summary
+              class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4"
+            >
+              <span class="font-semibold text-ink-100">需要配置文件吗？</span>
+              <span
+                class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none"
+                >+</span
+              >
+            </summary>
+            <div
+              class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4"
+            >
+              不需要。可以放一个可选的
+              <code class="text-ink-200">~/.config/ponytail/config.json</code>，或设
+              <code class="text-ink-200">PONYTAIL_DEFAULT_MODE</code> 环境变量来设定默认等级（<code
+                class="text-ink-200"
+                >lite</code
+              >
+              / <code class="text-ink-200">full</code> / <code class="text-ink-200">ultra</code> /
+              <code class="text-ink-200">off</code>），但都不是必填的。默认为
+              <code class="text-ink-200">full</code>。
+            </div>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition"
+          >
+            <summary
+              class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4"
+            >
+              <span class="font-semibold text-ink-100">我真就要那个 120 行的缓存类呢？</span>
+              <span
+                class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none"
+                >+</span
+              >
+            </summary>
+            <div
+              class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4"
+            >
+              不需要。你非要的话，他也会写。慢慢地。准确地。一边看着你。
+            </div>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition"
+          >
+            <summary
+              class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4"
+            >
+              <span class="font-semibold text-ink-100">它能扩展吗？</span>
+              <span
+                class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none"
+                >+</span
+              >
+            </summary>
+            <div
+              class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4"
+            >
+              你没写出来的代码可以无限扩展。零 bug、零 CVE、100% uptime，亘古不变。
+            </div>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition"
+          >
+            <summary
+              class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4"
+            >
+              <span class="font-semibold text-ink-100">为什么叫 "ponytail"？</span>
+              <span
+                class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none"
+                >+</span
+              >
+            </summary>
+            <div
+              class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4"
+            >
+              你懂的。
+            </div>
+          </details>
+
+          <details
+            class="group rounded-2xl border border-ink-800 bg-ink-900/40 open:border-accent/30 transition"
+          >
+            <summary
+              class="cursor-pointer list-none px-6 py-5 flex items-center justify-between gap-4"
+            >
+              <span class="font-semibold text-ink-100">怎么衡量"过度构建"？它会变懒吗？</span>
+              <span
+                class="text-ink-500 group-open:rotate-45 transition-transform text-2xl leading-none"
+                >+</span
+              >
+            </summary>
+            <div
+              class="px-6 pb-5 text-ink-300 text-sm leading-relaxed border-t border-ink-800/60 pt-4"
+            >
+              基准里有个独立的安全对照组，ponytail 在那里仍拿到 100%。规则从来不是"越少 token 越好"
+              —— 规则是"只写任务真正需要的代码"。让代码变小的原因是"够用"，而不是"打高尔夫球"。
+            </div>
+          </details>
         </div>
       </div>
+    </section>
 
-      <div class="pt-8 border-t border-ink-800/60 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-xs text-ink-500 font-mono">MIT License · 本网站为基于 README.md 的中文展示</p>
-        <p class="text-xs text-ink-500 font-mono">🎀 ponytail — lazy, not negligent</p>
+    <!-- ============ CTA ============ -->
+    <section class="py-24 border-t border-ink-800/60 bg-gradient-to-b from-ink-900/40 to-ink-950">
+      <div class="max-w-3xl mx-auto px-6 text-center">
+        <div class="text-6xl mb-6 animate-float inline-block">🎀</div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-balance">
+          他会感到欣慰。
+        </h2>
+        <p class="text-xl text-ink-300 mb-3 italic">但他不会说。</p>
+        <p class="text-ink-400 mb-10 max-w-xl mx-auto leading-relaxed">
+          启动和切换模式的提示文本会显示当前模式。装一个，他就在你每次会话里悄悄地把多余的代码删掉。
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="https://github.com/DietrichGebert/ponytail"
+            target="_blank"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-ink-950 font-semibold hover:bg-accent-soft transition shadow-lg shadow-accent/20"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.17a11 11 0 0 1 5.78 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.59.23 2.77.11 3.06.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.36-5.25 5.65.41.35.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"
+              />
+            </svg>
+            <span>前往 GitHub</span>
+          </a>
+          <a
+            href="#install"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-ink-700 hover:border-ink-600 hover:bg-ink-850 transition"
+          >
+            <span>查看安装</span>
+          </a>
+        </div>
       </div>
-    </div>
-  </footer>
+    </section>
 
-  <!-- ============ SCRIPT ============ -->
-  <script>
-    // Tab system
-    const tabs = document.querySelectorAll('#tabs .tab-btn');
-    const panels = document.querySelectorAll('.tab-panel');
-    tabs.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-target');
-        tabs.forEach(b => b.setAttribute('data-active', 'false'));
-        btn.setAttribute('data-active', 'true');
-        panels.forEach(p => {
-          if (p.getAttribute('data-panel') === target) {
-            p.classList.remove('hidden');
-          } else {
-            p.classList.add('hidden');
-          }
-        });
-      });
-    });
+    <!-- ============ FOOTER ============ -->
+    <footer class="border-t border-ink-800/60 py-12 bg-ink-950">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xl">🎀</span>
+              <span class="font-mono font-semibold">ponytail</span>
+            </div>
+            <p class="text-sm text-ink-400 leading-relaxed max-w-xs">
+              那个懒惰的高级工程师 —— 现在常驻在你的 AI agent 里。
+            </p>
+          </div>
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', (e) => {
-        const id = a.getAttribute('href').slice(1);
-        if (!id) return;
-        const el = document.getElementById(id);
-        if (el) {
-          e.preventDefault();
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
-  </script>
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-ink-500 mb-3">资源</div>
+            <ul class="space-y-2 text-sm text-ink-300">
+              <li>
+                <a
+                  href="https://github.com/DietrichGebert/ponytail"
+                  target="_blank"
+                  class="hover:text-accent transition"
+                  >GitHub 仓库</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/DietrichGebert/ponytail/tree/main/examples"
+                  target="_blank"
+                  class="hover:text-accent transition"
+                  >Examples</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-10-07-agentic.md"
+                  target="_blank"
+                  class="hover:text-accent transition"
+                  >完整基准报告</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/DietrichGebert/ponytail/blob/main/docs/agent-portability.md"
+                  target="_blank"
+                  class="hover:text-accent transition"
+                  >Agent portability</a
+                >
+              </li>
+            </ul>
+          </div>
 
-</body>
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-ink-500 mb-3">项目</div>
+            <ul class="space-y-2 text-sm text-ink-300">
+              <li>
+                作者：<a
+                  href="https://github.com/DietrichGebert"
+                  target="_blank"
+                  class="hover:text-accent transition"
+                  >@DietrichGebert</a
+                >
+              </li>
+              <li>
+                许可：<a
+                  href="https://github.com/DietrichGebert/ponytail/blob/main/LICENSE"
+                  target="_blank"
+                  class="hover:text-accent transition"
+                  >MIT</a
+                >
+              </li>
+              <li>适配 20 种 agent</li>
+              <li>最简短又能用的许可</li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="pt-8 border-t border-ink-800/60 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <p class="text-xs text-ink-500 font-mono">
+            MIT License · 本网站为基于 README.md 的中文展示
+          </p>
+          <p class="text-xs text-ink-500 font-mono">🎀 ponytail — lazy, not negligent</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

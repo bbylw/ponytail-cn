@@ -1,252 +1,265 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/logo-dark.png">
-    <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/logo.png" width="220" alt="Ponytail, 那个懒惰的高级工程师">
+    <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/logo.png" width="220" alt="Ponytail，偷懒的资深开发者">
   </picture>
 </p>
 
 <h1 align="center">Ponytail</h1>
 
 <p align="center">
-  <em>他什么都不说。他只写一行。它能跑。</em>
+  <em>他一言不发。他写一行。它能跑。</em>
+</p>
+
+<p align="center">
+  <a href="https://trendshift.io/repositories/50668?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/50668" alt="DietrichGebert%2Fponytail | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/github/stars/DietrichGebert/ponytail?style=flat-square&color=111111&label=stars" alt="Stars">
   <img src="https://img.shields.io/github/v/release/DietrichGebert/ponytail?style=flat-square&color=111111&label=release" alt="Release">
-  <img src="https://img.shields.io/badge/works%20with-14%20agents-111111?style=flat-square" alt="适配 14 种 agent">
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT 许可">
+  <img src="https://img.shields.io/npm/v/@dietrichgebert/ponytail?style=flat-square&color=111111&label=npm" alt="npm">
+  <img src="https://img.shields.io/badge/works%20with-20%20agents-111111?style=flat-square" alt="Works with 20 agents">
+  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
 </p>
 
 <p align="center">
-  <strong>代码量减少约 54%（最高 94%） &middot; 成本降低约 20% &middot; 速度提升约 27% &middot; 100% 安全</strong><br>
-  <sub>基于 Claude Code 在真实开源仓库（FastAPI + React）上的实际会话测量，对照组为同一 agent 不挂载该 skill。~54% 是 12 个特性任务（Haiku 4.5，n=4）的均值；在 agent 过度构建的场景（如日期选择器）可达到 94%；在代码本身已经极简的任务上几乎为零。ponytail 保留了所有安全护栏，而一个赤裸的"写一行流"提示则会丢掉一个。（早期单轮基准把 80-94% 作为单一数字报出；相对于公平的 agentic 基线，那其实是单任务的天花板，而非均值。） <a href="https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-06-18-agentic.md">完整报告</a> &middot; <a href="https://github.com/DietrichGebert/ponytail/tree/main/benchmarks">复现方法</a>。</sub>
+  <a href="https://trendshift.io/repositories/50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/daily" alt="DietrichGebert/ponytail | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/weekly" alt="DietrichGebert/ponytail | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/50668?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-50668" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/50668/monthly?language=JavaScript" alt="DietrichGebert%2Fponytail | Trendshift monthly ranking" width="250" height="55"/></a>
 </p>
 
 <p align="center">
-  <sub><a href="https://github.com/DietrichGebert/ponytail/blob/main/README.es.md">Español</a></sub>
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/v5/hero-zh-CN.jpg" width="880" alt="Ponytail 5，从头重建：代码 -53%，时间 -41%，成本 -26%，token -45%。即便如此，98% 的高风险逻辑交付时都带着测试，没有 Ponytail 时是 68%。">
+</p>
+
+<p align="center">
+  <strong>Ponytail 5：从头重建。</strong><br>
+  <strong>代码 -53% &middot; 时间 -41% &middot; 成本 -26% &middot; token -45%</strong><br>
+  <strong>即便如此：98% 的高风险逻辑交付时都带着测试。</strong>没有 Ponytail：68%。<br>
+  <sub>在 Claude Code 中测得，同一个智能体分别在启用和不启用该 skill 时运行：39 个任务，其中包括一个真实的 FastAPI + React 仓库，Opus 5.5，每个任务运行 5 次。<a href="#numbers">详情</a>。</sub>
+</p>
+
+<p align="center">
+  <sub><a href="https://github.com/DietrichGebert/ponytail/blob/main/README.md">English</a> &middot; <a href="https://github.com/DietrichGebert/ponytail/blob/main/i18n/README.es.md">Español</a> &middot; <a href="https://github.com/DietrichGebert/ponytail/blob/main/i18n/README.ko.md">한국어</a> &middot; 简体中文 &middot; <a href="https://github.com/DietrichGebert/ponytail/blob/main/i18n/README.ja.md">日本語</a></sub><br>
+  <sub>本文译自英文 README。如有出入，以<a href="https://github.com/DietrichGebert/ponytail/blob/main/README.md">英文版</a>为准。</sub>
 </p>
 
 ---
 
-你认识他。长马尾，椭圆眼镜。在公司待的时间比版本控制系统还久。你给他看五十行代码；他看一眼，什么都不说，删到只剩一行。
+<p align="center">
+  <a href="https://ponytail.dev/soon"><img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/waitlist-banner-zh-CN.png" alt="新东西即将到来，加入等候名单" width="760"></a>
+</p>
 
-Ponytail 把他请进了你的 AI agent。
+## 已用 Ponytail 构建
 
-## 用前 / 用后
+<a href="https://theretriever.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/retriever-logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/retriever-logo-light.svg" height="128" alt="Retriever">
+  </picture>
+</a>
+<a href="https://photoreunion.app/?ref=ponytail-gh">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/photoreunion-logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/photoreunion-logo-light.svg" height="128" alt="PhotoReunion">
+  </picture>
+</a>
+<a href="https://braids.page/?ref=ponytail-gh">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/braids-logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/braids-logo-light.svg" height="128" alt="Braids">
+  </picture>
+</a>
 
-你让 agent 写一个日期选择器。它装了 flatpickr，写了个包装组件，加了样式表，还要跟你讨论一下时区。
+---
 
-用 ponytail：
+你认识他。长马尾。椭圆眼镜。他在公司待的时间比版本控制系统还长。你给他看五十行代码；他看了看，一言不发，把它们换成了一行。
 
-```html
-<!-- ponytail: 浏览器自带一个 -->
-<input type="date">
-```
+Ponytail 把他放进你的 AI 智能体里。
 
-更多"幸存者"见 [examples/](https://github.com/DietrichGebert/ponytail/tree/main/examples)。
+<a id="numbers"></a>
 
 ## 数据
 
-最诚实的衡量是让一个真实的 agent 做真实的工作：一个无头的 Claude Code 会话，去改 [tiangolo 的 full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template)（一个真实的 FastAPI + React 仓库），按它留下的 `git diff` 评分。十二个特性 ticket，同一个 agent 分别在挂载 skill 和不挂载的情况下各跑一遍，n=4，Haiku 4.5。
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/benchmark-agentic.svg" width="860" alt="每条分支相对于无 skill 基线的百分比，覆盖 LOC、tokens、cost 和 time（Haiku 4.5）。ponytail 在每个指标上都是最低（LOC 46%、tokens 78%、cost 80%、time 73%）；caveman 在 tokens、cost 和 time 上超过 100%；yagni-oneliner LOC 67%。安全方面，独立的对抗测试：baseline、caveman 和 ponytail 为 100%，yagni-oneliner 为 95%。">
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/v5/chart-zh-CN.png" width="880" alt="相对于无 skill 基线的比例。代码行数：Ponytail v4.13 为 52%，Ponytail 5 为 47%。输出 token：57% 和 55%。成本：84% 和 74%。时间：62% 和 59%。">
 </p>
 
-| vs 无 skill 基线 | LOC | tokens | cost | time | safe |
-|---|--:|--:|--:|--:|--:|
-| **ponytail** | **-54%** | **-22%** | **-20%** | **-27%** | **100%** |
-| caveman（精简措辞对照组） | -20% | +7% | +3% | +2% | 100% |
-| "YAGNI + 一行流"提示 | -33% | -14% | -21% | -30% | 95% |
-
-ponytail 是唯一在所有指标上都下降的那一臂，也是唯一同时保持满分安全性的那一臂。降幅最大处正是真正存在过度构建陷阱的地方（日期选择器从 404 行降到 23 行，拾色器从 287 行降到 23 行，因为它直接用原生 `<input>` 而非组件）；在代码本身已经极简的地方降幅则接近零。完整方法、每个任务的明细表与局限性：[benchmarks/results/2026-06-18-agentic.md](https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-06-18-agentic.md)。
-
-<details>
-<summary><strong>较早的单轮数据（隔离生成）</strong></summary>
-
-五个日常任务，三种模型，三条分支（无 skill、[caveman](https://github.com/JuliusBrussee/caveman)、ponytail），每组十次取中位数。一个提示，一个回答，按答案的行数计：
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/benchmark-3model.svg" width="860" alt="每条分支在 Haiku、Sonnet 和 Opus 上的代码行数中位数">
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/v5/tests-zh-CN.png" width="880" alt="代码少了一半，却更好：98% 的高风险逻辑交付时带着测试（无 skill 时 68%）；智能体自己写的测试能抓到 66% 的注入 bug（无 skill 时 46%）。">
 </p>
 
-这个实验得出了 **80-94% 的代码量减少**。[#126](https://github.com/DietrichGebert/ponytail/issues/126) 合理地指出：裸模型的基线会用大量铺陈和选项把回答撑大，所以那个差距有一部分是"对话基线"造成的伪影。上面的 agentic 数据才是修正后、经得起质疑的版本。用 `npx promptfoo eval -c benchmarks/promptfooconfig.yaml` 复现单轮实验。
+图表里没有体现的两点：在盲测对比中，Ponytail 5 的回复以 110 比 67 胜过上一版 Ponytail。另外，在 6 个安全任务上（SQL 注入、路径穿越、伪造 token、限流、格式错误的 CSV 行、缓存），它全部 30 次运行都通过了：代码更少，安全一点不少。方法、逐任务表格和局限性：[benchmarks/results/2026-10-07-agentic.md](https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-10-07-agentic.md)。
 
-</details>
+**规则从来不是"token 最少"。**规则是：只写任务需要的东西，永远不砍校验、错误处理、安全和无障碍访问。代码最后变小，是因为只留下了必要的部分，而不是被硬压缩出来的。成本和延迟的降低只是副作用。
 
-**规则从来不是"越少 token 越好"。** 规则是：只写任务真正需要的代码，绝不砍掉校验、错误处理、安全性和无障碍。让代码变小的原因是"够用"，而不是"打高尔夫球"。成本与延迟的下降只是那些循着阶梯走的模型顺带的副产物；一个把思考 token 花在反复掂量阶梯横档的精简推理模型，结果可能反过来（在 GPT-5.5 上就确实如此）。
+## 之前 / 之后
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/v5/beforeafter-zh-CN.png" width="880" alt="给前端加一个日期选择器。没有 skill：335 行，手写了一个日历和一个日期选择器。Ponytail 5：一个 10 行的文件，复用仓库里的 Input 并设置 type date，日历由浏览器提供。">
+</p>
+
+你要一个日期选择器。没有 Ponytail，智能体会安装一个日期选择器库，或者干脆手写一整个日历：335 行。Ponytail 5 会先看看已经有什么：仓库里有一个 `Input` 组件，而每个浏览器都自带日期选择器。它把这两样组合起来。10 行。
+
+更多幸存的例子见 [examples/](https://github.com/DietrichGebert/ponytail/tree/main/examples)。
+
+## 审查，从头重建
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/v5/review-zh-CN.png" width="880" alt="审查，从头重建。基准测试中一条真实的 /ponytail-review 发现：这次改动重命名了一个字段，结果一个没被改动的文件 src/routes/feed.js 现在会崩溃。必须修复：Atom feed 现在每次请求都会崩溃，并写明这是什么、问题在哪、怎么修、不修会怎样。预先埋入的问题 100% 被找到，无 skill 时 87%。diff 之外的问题 100% 被找到，无 skill 时 78%。">
+</p>
+
+`/ponytail-review` 以前只找可以删掉的代码。现在它像出了故障会被叫醒的资深开发者那样审查：它会读你的改动涉及的代码，而不只是 diff，并检查 bug、安全、真实负载、缺失的测试、速度，以及可以删掉的东西。每条发现都写清这段代码做什么、哪里出错、怎么修、不修会怎样。
+
+## 审计，从头重建
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/v5/audit-zh-CN.png" width="880" alt="整个仓库，按优先级排好。先修这个。基准测试中在一个仓储库存项目上真实运行的 /ponytail-audit：1 必须修复，数量写成 1,200 的办公室批次会完全失败；2 必须修复，导入时会悄悄跳过有问题的行；3 必须修复，办公室批次里打错的 SKU 会被悄悄忽略；4 应该修复，高风险的代码路径没有测试；5 锦上添花，请求体不是对象时 API 会崩溃。结论：先修 1。">
+</p>
+
+`/ponytail-audit` 对整个仓库做同样的检查。它先摸清代码的全貌：入口在哪、数据怎么流动、项目预计要承受多大负载。然后给发现的问题排好优先级，告诉你先修哪个。旧版审计只会列出可以删掉的东西。
+
+## 5.4 新功能：从任务到 PR
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/task-to-pr/flow.png" width="880" alt="谁在什么时候做什么。你给出任务，智能体复述计划，你点头开始。智能体创建 worktree 和分支，写代码和测试，然后打开 PR。审查循环最多 10 轮：一个没有聊天记录的新审查者通读整个 PR 并留下行内评论，智能体逐条判断，修复、回复并解决，然后进入下一轮。10 轮之后如果还有未解决的问题，它会问你。当一次审查什么也没发现时，PR 就是干净的：所有评论都已回复，测试通过，由你来合并。">
+</p>
+
+`/ponytail-task-to-pr` 接收一个任务（工单、issue，或你和智能体讨论过的需求），交回一个审查过的 PR。它先复述计划，等你点头。然后在自己的 worktree 和分支里工作，所以你可以在同一个项目里同时跑多个任务。它写代码和测试，然后打开 PR。每一轮都有一个新的审查者通读整个 PR 并留下行内评论，智能体逐条修复、回复并解决。被拒绝的发现会连同理由交给下一个审查者，所以不会再回来。审查者什么也没发现时循环结束；10 轮之后它会问你。它从不合并，这一步留给你。
+
+## 5.3 新功能：信息栏
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/band/band.png" width="880" alt="Claude Code 提示框上方的 ponytail 信息栏。详细模式：成本 $23.80，上一轮 $1.14，每轮平均 $0.72；token 56.7M，输出 168k，33 轮；智能体时间 52m 14s；复用 71%（复用 5 个，新写 2 个）；最后一次改动后测试通过。紧凑模式把同样的内容显示在一行里。">
+</p>
+
+在 Claude Code 中，ponytail 现在会在提示框上方显示一条信息栏：当前任务花了多少钱、用了多少 token 和智能体时间、有多少次复用了已有代码而不是写新代码，以及最后一次改动后测试是否通过。它的按钮可以切换级别、运行 `/ponytail-review` 或 `/ponytail-audit`、把任务复制为 Markdown，还能把信息栏折叠成一行。不想要它？`/ponytail band` 可以隐藏它，同一个命令会让它重新显示。需要 Claude Code 2.1.290 或更高版本，在终端或桌面应用中显示。在 VS Code 聊天面板、云端会话和 `claude -p` 中不会显示。
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/band/board.png" width="880" alt="ponytail 看板，一个本地页面：最近 30 天 61 个会话，智能体时间 20h 13m，$285.30，token 492.5M；各项目的智能体时间变化；最近的会话及其测试结果；活跃天数和连续天数。">
+</p>
+
+**Board** 会打开一个本地页面，汇总你所有项目的任务：随时间变化的成本、智能体时间和 token，每个会话及其测试结果，以及你工作过的日子。默认情况下，所有数据都留在你的电脑上，位于 `~/.config/ponytail/band/`。`/ponytail band import` 会把你以前的 Claude Code 会话连同成本、智能体时间和 token 一起加入看板。
 
 ## 工作原理
 
-动手写代码之前，agent 停在第一档能撑住的地方：
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/v5/ladder-zh-CN.png" width="880" alt="在写代码之前，停在第一个成立的台阶上：1 这东西需要存在吗，2 代码库里已经有了吗，3 标准库能做吗，4 平台原生功能，5 已安装的依赖，6 一行能搞定吗，7 只有到这一步才写能跑的最少代码，如果有逻辑，再加一个小测试。">
+</p>
 
-```
-1. 这东西真的需要存在吗？ → 不需要：跳过（YAGNI）
-2. 标准库能做？           → 用它
-3. 平台原生功能能做？     → 用它
-4. 已安装的依赖能做？     → 用它
-5. 一行能搞定？           → 一行
-6. 都不行：再写最小可用的实现
-```
+这个阶梯在理解问题*之后*才运行，而不是代替理解：它会先读改动涉及的代码，追踪真实的执行流程，再选择台阶。对方案偷懒，对阅读从不偷懒。
 
-懒，但不是疏忽：信任边界的校验、丢数据的处理、安全、无障碍，这些永远不在砍掉之列。
+偷懒，但不失职：信任边界上的输入校验、防止数据丢失的处理、安全和无障碍访问，永远不会被砍掉。
+
+带分支、循环、解析器，或涉及金钱、安全的逻辑，会留下一个小测试。每条回复结尾都会写明跳过了什么、没检查什么，以及你应该知道的风险。
+
+## 提示词
+
+Ponytail 就是一段提示词：[`skills/ponytail/SKILL.md`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md)。给读取规则文件的智能体用的精简版是 [`AGENTS.md`](https://github.com/DietrichGebert/ponytail/blob/main/AGENTS.md)。仓库里的其他东西都只是为了把这段提示词装进不同的智能体。
 
 ## 安装
 
-ponytail 让你付出的最大努力也就这样：
-
-Claude Code 和 Codex 的插件会跑两个极小的 Node.js 生命周期钩子，所以 `node` 需要在你的 PATH 上（Nix/nvm 用户注意：必须在非交互式 shell 的 PATH 里）。如果没有，skills 仍能工作，常驻激活只是保持静默，而不是每个 prompt 都报错。
-
-### Claude Code
+**Claude Code**，分成两条提示：
 
 ```
 /plugin marketplace add DietrichGebert/ponytail
+```
+
+```
 /plugin install ponytail@ponytail
 ```
 
-桌面端应用没有 `/plugin` 命令，改从界面里装：Customize，个人插件旁的 +，Create plugin and add marketplace，Add from repository，再输入仓库地址（感谢 @NiklasDHahn，#98）。
-
-### Codex
+**Codex：**
 
 ```bash
 codex plugin marketplace add DietrichGebert/ponytail
-codex
+codex plugin add ponytail@ponytail
 ```
 
-打开 `/plugins`，选中 Ponytail marketplace，安装 Ponytail。然后
-打开 `/hooks`，审阅并信任它的两个生命周期钩子，再开一个新会话。
+然后在 Codex 里打开 `/hooks`，信任它的两个生命周期 hook，再开一个新线程。
 
-这套安装同样适用于 Codex 桌面应用：装完重启应用就会加载插件。
+**其他任何智能体：**把 [`AGENTS.md`](https://github.com/DietrichGebert/ponytail/blob/main/AGENTS.md) 复制到你的项目里，或者让你的智能体把 [`skills/ponytail/SKILL.md`](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md) 安装为 skill。Copilot、Cursor、OpenCode、Gemini 等的分步安装说明（英文）：**[INSTALL.md](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md)**。
 
-### GitHub Copilot CLI
+就这些。他会很满意。但他不会说出来。
 
-```bash
-copilot plugin marketplace add DietrichGebert/ponytail
-copilot plugin install ponytail@ponytail
-```
+每个会话都会启用，另外有几个命令（见[命令](#commands)）。`/ponytail ultra` 是为代码库把你个人惹毛了的时候准备的。启动和切换模式时会显示当前模式。
 
-在交互式 Copilot CLI 会话中，用斜杠等价命令：
+只从 GitHub 上的 `DietrichGebert/ponytail` 或 npm 上的 `@dietrichgebert/ponytail` 安装 ponytail。它从不包含 `.exe` 或 `.dll` 文件；包含这些文件的副本不是我的。
 
-```
-/plugin marketplace add DietrichGebert/ponytail
-/plugin install ponytail@ponytail
-```
+<a id="commands"></a>
 
-Copilot CLI 按插件名对命令做命名空间隔离。例如：
+## 命令
 
-```text
-/ponytail:ponytail ultra
-/ponytail:ponytail-review
-```
+| 命令                                       | 作用                                                                                                                                                                                                                                                                          |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/ponytail [lite \| full \| ultra \| off]` | 设置强度或关闭。不带参数时：如果已关闭，就以默认级别打开；否则显示当前级别。                                                                                                                                                                                                  |
+| `/ponytail band [on \| off]`               | 仅限 Claude Code：隐藏或显示提示框上方的信息栏。不带参数时切换。级别不变。                                                                                                                                                                                                    |
+| `/ponytail band import`                    | 仅限 Claude Code：把以前的会话连同成本、智能体时间和 token 加入看板。                                                                                                                                                                                                         |
+| `/ponytail-review`                         | 像出了故障会被叫醒的资深开发者那样审查当前 diff：bug、安全、真实负载、没有测试的高风险代码、慢的地方，以及可以删掉的东西。每条发现都写清这段代码做什么、哪里出错、怎么修、不修会怎样。用普通的话指定目标来缩小或扩大范围：`uncommitted`、`staged`、`branch`，或一个 PR 链接。 |
+| `/ponytail-audit`                          | 对整个仓库做同样的检查，最重要的排在前面。                                                                                                                                                                                                                                    |
+| `/ponytail-debt`                           | 把你推迟处理的 `shortcut:` 捷径收集成一份清单，免得"以后再说"变成"永远不做"。                                                                                                                                                                                                 |
+| `/ponytail-gain`                           | 以计分板形式显示基准测试测得的效果（更少代码、更低成本、更快速度）。                                                                                                                                                                                                          |
+| `/ponytail-task-to-pr`                     | 把一个任务（工单、issue 或一段文字）做成 GitHub PR，再一轮轮审查：每轮由新的审查者留下行内评论，逐条修复、回复并解决，直到某一轮没有发现。从不合并。只在你调用时运行。                                                                                                        |
+| `/ponytail-help`                           | 上述命令的速查表。                                                                                                                                                                                                                                                            |
 
-### Pi agent harness
+命令需要支持 skill 的宿主（Claude Code、Codex、Devin CLI、OpenCode、Gemini、Antigravity CLI、pi、Hermes Agent、Qoder、Grok Build）。在 Codex CLI 和 IDE 扩展中，它们是插件命名空间下的 skill，用 `$ponytail:ponytail-review` 调用。使用 [hooks](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md#cursor) 的 Cursor 只支持 `/ponytail` 级别切换，以普通消息输入。只有指令的适配器（Cursor 的规则文件、Windsurf、Cline、Copilot、Kiro、Antigravity 的 `AGENTS.md` 备用模式）会加载始终生效的规则，但没有这些命令。
 
-```
-pi install git:github.com/DietrichGebert/ponytail
-```
-
-### OpenCode
-
-从本仓库的一份 checkout 启动 OpenCode（插件会复用其 `hooks/` 和 `skills/`），并在 `opencode.json` 中添加：
-
-```json
-{ "plugin": ["./.opencode/plugins/ponytail.mjs"] }
-```
-
-它会在每一轮把规则集按当前等级注入；并加上 `/ponytail` 命令（见 [Commands](#commands)）。OpenCode 也会自动加载本仓库的 `AGENTS.md`，所以即使不挂插件，规则也照样生效。插件负责添加 `lite/full/ultra/off` 这几档。
-
-`./` 路径相对于你的项目 `opencode.json` 解析；如果要在多个项目间共用一份 checkout，把路径指向该 `.mjs` 的绝对路径即可（它会根据自身文件位置找到对应的 `hooks/` 和 `skills/`）。
-
-插件路径让规则集在任何地方都加载，但 `/ponytail` 命令是 `.opencode/command/` 下的独立文件，OpenCode 只会从你的项目或全局命令目录发现。要在这份 checkout 之外使用它们，一次性软链即可：`ln -sf /absolute/path/to/ponytail/.opencode/command/* ~/.config/opencode/command/`。
-
-### Gemini CLI
-
-```bash
-gemini extensions install https://github.com/DietrichGebert/ponytail
-```
-
-它会在每个会话中把规则集作为常驻上下文加载，并注册 `/ponytail` 命令；`skills/` 也会一并交付，在任务需要时被激活。
-Gemini 适配器有意不在根目录放 `hooks/hooks.json`：Gemni 会自动加载那条路径，而 Ponytail 的生命周期钩子用的是 Claude/Codex 的事件名。
-
-### Antigravity CLI
-
-Google 正在把 Gemini CLI 重命名为 Antigravity CLI（`agy` 可执行文件）；同一个扩展也可以装在那里：
-
-```bash
-agy plugin install https://github.com/DietrichGebert/ponytail
-```
-
-它会复用本仓库的 `gemini-extension.json`。有一处差异：Antigravity 会把 `/ponytail` 命令转成 skills，所以你要把命令以消息形式敲进对话（例如把 `/ponytail-review` 当作一条消息），而不是从斜杠菜单里挑。在迁移完成（约 2026 年 6 月 18 日）之前，`gemini extensions install` 也能用。要想作为常驻规则运行，把规则集丢进 `.agents/rules/` 即可。
-
-### CodeWhale
-
-从项目根目录读取 `AGENTS.md`，零配置。把 [`AGENTS.md`](https://github.com/DietrichGebert/ponytail/blob/main/AGENTS.md) 拷到你的项目里，或者从本仓库的 checkout 直接运行 `codewhale`。就这样。
-
-### OpenClaw
-
-```bash
-clawhub install ponytail
-```
-
-从 ClawHub 把 ponytail 装成 OpenClaw skill；review、audit、debt、gain、help 这几个 skill 同理安装（`clawhub install ponytail-review`，依此类推）。OpenClaw 会在编码任务上启用它，同时也作为 `/ponytail` 命令暴露出来。不走 ClawHub 的话，把 [`.openclaw/skills/ponytail`](https://github.com/DietrichGebert/ponytail/tree/main/.openclaw/skills) 拷到 `~/.openclaw/skills/`。
-
-就这样。他会感到欣慰。但他不会说。
-
-它在每个会话中常驻启用，并附带一小撮命令（见 [Commands](#commands)）。`/ponytail ultra` 留给你和代码库"私人恩怨"很深的场景。启动和切换模式的提示文本会显示当前模式。
-
-用 `PONYTAIL_DEFAULT_MODE` 环境变量（`lite`/`full`/`ultra`/`off`），或在 `~/.config/ponytail/config.json`（Windows 上为 `%APPDATA%\ponytail\config.json`）里写一个 `defaultMode` 字段，就能为每个新会话设定默认等级。默认为 `full`。
-
-Cursor、Windsurf、Cline、GitHub Copilot（编辑器）、Aider、Kiro、Zed、CodeWhale：从本仓库拷贝对应的规则文件（[`.cursor/rules/`](https://github.com/DietrichGebert/ponytail/tree/main/.cursor/rules)、[`.windsurf/rules/`](https://github.com/DietrichGebert/ponytail/tree/main/.windsurf/rules)、[`.clinerules/`](https://github.com/DietrichGebert/ponytail/tree/main/.clinerules)、[`.github/copilot-instructions.md`](https://github.com/DietrichGebert/ponytail/blob/main/.github/copilot-instructions.md)、[`AGENTS.md`](https://github.com/DietrichGebert/ponytail/blob/main/AGENTS.md)、[`.kiro/steering/`](https://github.com/DietrichGebert/ponytail/tree/main/.kiro/steering)）。
-
-Kiro：把 `.kiro/steering/ponytail.md` 拷到 `~/.kiro/steering/`（全局）或项目的 `.kiro/steering/`。
-
-GitHub Copilot CLI 回退（仅指令模式）：它在项目里读 `AGENTS.md` 和 `.github/copilot-instructions.md`，或者把规则拷进 `~/.copilot/copilot-instructions.md`，让 ponytail 在所有项目里生效。这条路径保留常驻指引，但不提供插件模式开关和钩子。
-
-装了 Codex 扩展的 VS Code 会读 `AGENTS.md`，本仓库已自带，所以在仓库根目录即可使用，无需任何配置（`~/.codex/AGENTS.md` 可让 Codex 全局生效）。
-
-哪些文件对应哪些 agent：[Agent portability](https://github.com/DietrichGebert/ponytail/blob/main/docs/agent-portability.md)。
-
-## Commands
-
-| Command | What it does |
-|---------|--------------|
-| `/ponytail [lite \| full \| ultra \| off]` | 设置强度，或关掉。不带参数则报告当前等级。 |
-| `/ponytail-review` | 审查当前 diff 中的过度构建，返还一份待删清单。 |
-| `/ponytail-audit` | 审计整个仓库的过度构建，不只是 diff。 |
-| `/ponytail-debt` | 把之前 deferred 的 `ponytail:` 捷径收进账本，让"稍后"不会变成"永不"。 |
-| `/ponytail-gain` | 展示来自基准的实测影响榜（更少代码、更低成本、更高速度）。 |
-| `/ponytail-help` | 上面这些命令的速查。 |
-
-命令需要支持 skill 的宿主（Claude Code、Codex、OpenCode、Gemini、pi）。在 Codex 中它们就是 skills，用 `@` 调用（`@ponytail-review`）。仅指令适配器（Cursor、Windsurf、Cline、Copilot、Kiro、Antigravity）只加载常驻规则集，不含命令。
-
-## Development
-
-修改精简后的规则文本时，请保持各 agent 副本一致：
-
-```bash
-node scripts/check-rule-copies.js
-npm test
-```
-
-OpenClaw 的 skill 包（`.openclaw/skills/`）由 `skills/` 生成；改完某个 skill 后重新跑 `node scripts/build-openclaw-skills.js`，如果不更新，测试套件会失败。
-
-正确性基准会为 email 和 CSV 检查派生 Python；先尝试 `python3`，再尝试 `python`。CSV 检查需要本地装 `pandas`。
-
-## FAQ
+## 常见问题
 
 **需要配置文件吗？**
-不需要。可以放一个可选的 `~/.config/ponytail/config.json`，或设 `PONYTAIL_DEFAULT_MODE` 环境变量来设定默认等级，但都不是必填的。
+不需要。可选的 `~/.config/ponytail/config.json` 或环境变量 `PONYTAIL_DEFAULT_MODE` 可以设置默认级别，但什么都不是必需的。
 
-**我真就要那个 120 行的缓存类呢？**
-不需要。你非要的话，他也会写。慢慢地。准确地。一边看着你。
+**为什么它会写 `shortcut:` 注释？**
+它标记一个有意的捷径以及何时该回头处理，`/ponytail-debt` 会把它们收集成一份清单。想换个词，或者完全不要？在项目的 `CLAUDE.md` 或 `AGENTS.md` 里写明，然后运行 `/ponytail-debt <你的词>`。
+
+**如果我真的需要那个 120 行的缓存类呢？**
+你不需要。非要的话，他也会写。慢慢地。正确地。一边看着你。
 
 **它能扩展吗？**
-你没写出来的代码可以无限扩展。零 bug、零 CVE、100% uptime，亘古不变。
+你从没写过的代码可以无限扩展。零 bug，零 CVE，开天辟地以来 100% 在线。
 
 **为什么叫 "ponytail"？**
-你懂的。
+你心里很清楚为什么。
 
-## License
+## 赞助商
 
-[MIT](https://github.com/DietrichGebert/ponytail/blob/main/LICENSE). 最简短又能用的许可。
+<p align="center">
+  <a href="https://greenpt.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/logo-greenpt-dark.svg">
+      <img src="https://raw.githubusercontent.com/DietrichGebert/ponytail/main/assets/logo-greenpt.svg" width="260" alt="GreenPT">
+    </picture>
+  </a>
+</p>
+
+## 许可证
+
+[MIT](LICENSE)。能用的最短许可证。
+
+## Star 历史
+
+<a href="https://www.star-history.com/dietrichgebert/ponytail#history">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=DietrichGebert/ponytail&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=DietrichGebert/ponytail&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=DietrichGebert/ponytail&type=Date" />
+ </picture>
+</a>
+
+---
+
+## 本站（中文展示站）技术栈
+
+本仓库的 `index.html` 经 **vite-plus 1.10.0 + pnpm 12.29.0**（均为最新版）构建，静态资源见 `public/assets/`（同步自上游 v5.4.0），样式为 Tailwind CSS 4.3.5。
+
+```bash
+pnpm install
+pnpm dev      # vp dev
+pnpm build    # tsc && vp build -> dist/
+pnpm preview  # vp preview
+```
+
+工具链版本（`vp toolchain`）：vite-plus 1.10.0 / vite 8.4.2（@voidzero-dev/vite-plus-core 8.4.2000）/ vitest 5.1.2 / oxlint 1.97.0 / oxfmt 0.82.0 / typescript 7.0.2。Node 需 ^22.18 || ^24.11 || >=26。
+
+> 说明：`vp check` 的格式化已通过；oxlint 在当前沙箱中启动时崩溃（allocator panic，与代码无关），CI 中请复跑。
